@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+</head>
+<body>
+<h1>Lista de usuarios</h1>
+
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Nombre completo</th>
+        <th>Correo electronico</th>
+    </tr>
+
+    <tr th:each="user : ${listUser}">
+        <th th:field="*{user.getIdUsuario()}"></th>
+        <th th:field="*{user.getNombreCompleto()}"></th>
+        <th th:field="*{user.getCorreoElectronico()}"></th>
+    </tr>
+</table>
+<br>
+<form th:action="@{/eliminar}" method="post">
+    <label for="eliminar">Ingresa el numero del usuario que desea eliminar
+        <input id="eliminar" type="number" name="id" placeholder="Ingresa un numero">
+        <button type="submit">Eliminar</button>
+    </label>
+
+</form>
+</body>
+</html>
