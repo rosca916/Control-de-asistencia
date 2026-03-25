@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -63,5 +64,22 @@ public  class UsuarioController {
         }
 
         return "redirect:/login";
+    }
+
+    @GetMapping("/opciones")
+    public String opciones(@RequestParam String accion){
+
+        if( "Crear usuario".equals(accion)){
+
+            return "crearUsuario";
+        }
+        else if("listarUsuarios".equals(accion)){
+
+            return "listarUsuario";
+        } else if ("EliminarUsuario".equals(accion)) {
+
+            return  "EliminarUsuario";
+        }
+        return accion;
     }
 }

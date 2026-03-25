@@ -1,11 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Document</title>
 </head>
 <body>
+<h1>Menu administrador</h1>
 
+<form th:action="@{/opciones}" th:method="get">
+
+    <button id="CrearUsuario" name="accion" value="Crear usuario">Crear usuario</button>
+    <button id="listar" name="accion" value="listarUsuarios">Listar usuarios</button>
+    <button id="Eliminar" name = "accion" value="EliminarUsuario">Eliminar usuario</button>
+
+</form>
 </body>
 </html>
