@@ -1,0 +1,14 @@
+package com.example.alcaldia.proyecto.AdminTime.services.ServicioDepar;
+
+import com.example.alcaldia.proyecto.AdminTime.clases.Departamentos;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface ServiceDepar {
+
+    Departamentos save (Departamentos depaer);
+    Optional<Departamentos> findById(int id);
+    List<Departamentos> findAll();
+    void deleteById(int id);
+}

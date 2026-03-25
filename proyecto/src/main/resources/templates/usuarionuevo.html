@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CrearUsuario</title>
+</head>
+<body>
+<form th:object="${login}" th:action="@{/save}" method="post">
+
+    <label for="NombreCom">Ingresa un nombre
+        <input id="NombreCom" type="text" th:field="*{nombreCompleto}" placeholder="Nombre completo">
+    </label>
+    <br>
+    <label for="pass">Contraseña
+        <input id="pass" type="password" th:field="*{contrasena}" placeholder="Ingresa tu contraseña">
+    </label>
+    <br>
+    <input type="radio" th:field="*{tipoRol}" value="Admin">Administrador
+    <input type="radio" th:field="*{tipoRol}" value="Manager">Manager
+    <br>
+
+    <button type="submit"> Crear </button>
+</form>
+</body>
+</html>
