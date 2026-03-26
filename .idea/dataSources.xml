@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="registroentrada@localhost" uuid="9f50c893-3374-4d89-ba50-2a5b098a5b8d">
+    <data-source source="LOCAL" name="registroentradas@localhost" uuid="9f50c893-3374-4d89-ba50-2a5b098a5b8d">
       <driver-ref>mariadb</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.mariadb.jdbc.Driver</jdbc-driver>
-      <jdbc-url>jdbc:mariadb://localhost:3306/registroentrada?serverTimezone=UTC</jdbc-url>
+      <jdbc-url>jdbc:mariadb://localhost:3306/registroentradas?serverTimezone=UTC</jdbc-url>
       <jdbc-additional-properties>
         <property name="com.intellij.clouds.kubernetes.db.host.port" />
         <property name="com.intellij.clouds.kubernetes.db.enabled" value="false" />

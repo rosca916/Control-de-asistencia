@@ -1,14 +1,16 @@
 package com.example.alcaldia.proyecto.AdminTime.Controladores;
 
 
-import com.example.alcaldia.proyecto.AdminTime.clases.Comprovacion;
 import com.example.alcaldia.proyecto.AdminTime.clases.Login;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioLogin.Servicelogin;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioUsuario.ServiceUsuario;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -23,7 +25,7 @@ public  class UsuarioController {
 
     @GetMapping("/login")
     public String index(Model model){
-        model.addAttribute("com", new Comprovacion());
+        model.addAttribute("comp", new Login());
 
         return "login";
     }
@@ -31,14 +33,13 @@ public  class UsuarioController {
     public String crear(Model model){
 
         model.addAttribute("login", new Login());
-        return "/usuarionuevo";
+        return "usuarionuevo";
     }
 
     @PostMapping("/save")
     public String crear(@ModelAttribute Login login){
 
-        if(login.getNombreCompleto() != null && login.getContrasena() != null && login.getTipoRol() != null) {
-
+        if(login.getNombreUsuarios() != null && login.getContrasena() != null && login.getTipoRol() != null) {
 
             serviLogin.save(login);
             return "redirect:/login";
@@ -53,8 +54,8 @@ public  class UsuarioController {
 
         for (Login log : logi) {
 
-            if (login.getNombreCompleto().equals(log.getNombreCompleto()) && login.getContrasena().equals(log.getContrasena())
-                    && login.getTipoRol().equals("Admin")) {
+            if (log.getNombreUsuarios().equals(login.getNombreUsuarios()) && log.getContrasena().equals(login.getContrasena())
+                    && "Admin".equals(login.getTipoRol())) {
 
                 return "menuAdmin";
 

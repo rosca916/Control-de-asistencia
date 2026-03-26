@@ -23,7 +23,7 @@ public class Loginmlp implements RepositorioLogin {
 
     Login lo = new Login();
 
-    lo.setNombreCompleto(row.getString("NombreUsuario"));
+    lo.setNombreUsuarios(row.getString("nombreUsuario"));
     lo.setContrasena(row.getString("contrasena"));
     lo.setTipoRol(row.getString("tipoRol"));
     return lo;
@@ -33,7 +33,7 @@ public class Loginmlp implements RepositorioLogin {
     public Login save(Login login) {
 
         if(login.getIdLogi() == 0) {
-            String sql = "INSERT INTO login (NombreUsuario, contrasena,tipoRol) VALUE(?,?,?)";
+            String sql = "INSERT INTO login (nombreUsuario, contrasena, tipoRol) VALUE(?,?,?)";
 
             KeyHolder key = new GeneratedKeyHolder();
 
@@ -41,7 +41,7 @@ public class Loginmlp implements RepositorioLogin {
 
                 PreparedStatement ps = connection.prepareStatement(sql, new String []{"idlogin"});
 
-                ps.setString(1, login.getNombreCompleto());
+                ps.setString(1, login.getNombreUsuarios());
                 ps.setString(2, login.getContrasena());
                 ps.setString(3, login.getTipoRol());
 
@@ -51,13 +51,13 @@ public class Loginmlp implements RepositorioLogin {
         }
         else{
 
-            String sql = "UPDATE login SET NombreUsuario = ?, contrasena = ?, tipoRol = ? WHERE idlogin = ?";
+            String sql = "UPDATE login SET nombreUsuario = ?, contrasena = ?, tipoRol = ? WHERE idlogin = ?";
 
             jdbc.update(connection ->{
 
                 PreparedStatement ps = connection.prepareStatement(sql);
 
-                ps.setString(1,login.getNombreCompleto());
+                ps.setString(1,login.getNombreUsuarios());
                 ps.setString(2 ,login.getContrasena());
                 ps.setString(3, login.getTipoRol());
                 ps.setInt(4, login.getIdLogi());
@@ -71,7 +71,7 @@ public class Loginmlp implements RepositorioLogin {
 
     @Override
     public Optional<Login> finById(int id) {
-        String sql ="SELECT * FROM login WHERE idlogin = ?";
+        String sql ="SELECT * FROM login WHERE idLogin = ?";
         try{
             return Optional.ofNullable(jdbc.queryForObject(sql,row, id));
         }catch (EmptyResultDataAccessException e){
@@ -89,7 +89,7 @@ public class Loginmlp implements RepositorioLogin {
     @Override
     public void DeleteById(int id) {
 
-        String sql = "DROP FROM login WHERE idlogin = ?";
+        String sql = "DROP FROM login WHERE idLogin = ?";
 
         jdbc.update(sql,id);
     }

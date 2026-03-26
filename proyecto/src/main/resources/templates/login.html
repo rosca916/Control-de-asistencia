@@ -4,24 +4,24 @@
     <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login</title>
-    <link rel="stylesheet" th:href="@{/estilo.css}">
+<!--    <link rel="stylesheet" th:href="@{/estilo.css}">-->
 </head>
 <body>
 <h1>Login</h1>
 <div id="Padre">
     <div class="caja">
 
-        <form th:object ="${com}" th:action="@{/comprovacion}" method="get">
+        <form th:object ="${comp}" th:action="@{/comprovacion}" method="get">
             <label for="User">Usuario
-                <input id="User" type="text" th:field="*{name}" placeholder="Escribe...">
+                <input id="User" type="text" th:field="*{nombreUsuarios}" placeholder="Escribe...">
             </label>
             <br>
             <label for="Pass">contraseña
-                <input id="Pass" type="password" th:field="*{password}" placeholder="Escribe...">
+                <input id="Pass" type="password" th:field="*{contrasena}" placeholder="Escribe...">
             </label>
             <br>
-            <input type="radio" th:field="*{type}" value="Admin">Administrador
-            <input type="radio" th:field="*{type}" value="Manager">Manager
+            <input type="radio" th:field="*{tipoRol}" value="Admin">Administrador
+            <input type="radio" th:field="*{tipoRol}" value="Manager">Manager
             <br>
             <button type="submit">Ingresar</button>
 

@@ -10,7 +10,7 @@ public class Login {
 
 
     private int idLogi;
-    private String nombreCompleto;
+    private String nombreUsuarios;
     private String contrasena;
     private String tipoRol;
 }
