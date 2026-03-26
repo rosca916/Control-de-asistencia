@@ -69,14 +69,15 @@ public  class UsuarioController {
     @GetMapping("/opciones")
     public String opciones(@RequestParam String accion){
 
-        if( "Crear usuario".equals(accion)){
+        if( "crearUsuario".equals(accion)){
 
             return "crearUsuario";
         }
         else if("listarUsuarios".equals(accion)){
 
-            return "listarUsuario";
-        } else if ("EliminarUsuario".equals(accion)) {
+            return "listarUsuarios";
+        }
+        else if ("EliminarUsuario".equals(accion)) {
 
             return  "EliminarUsuario";
         }
@@ -94,5 +95,10 @@ public  class UsuarioController {
     public String Elimnar(@RequestParam int id){
         user.deleteById(id);
          return "redirect:/listarUsuarios";
+    }
+
+    @GetMapping("/MenuAdmin")
+    public String menuAdmin(){
+        return "menuAdmin";
     }
 }
