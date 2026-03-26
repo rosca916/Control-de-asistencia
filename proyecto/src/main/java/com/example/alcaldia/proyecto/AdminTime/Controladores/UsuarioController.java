@@ -54,13 +54,17 @@ public  class UsuarioController {
 
         for (Login log : logi) {
 
-            if (log.getNombreUsuarios().equals(login.getNombreUsuarios()) && log.getContrasena().equals(login.getContrasena())
-                    && "Admin".equals(login.getTipoRol())) {
+            if (log.getNombreUsuarios().equals(login.getNombreUsuarios()) && log.getContrasena().equals(login.getContrasena())) {
 
-                return "menuAdmin";
-
-            } else {
-                return "menuManager";
+               if("Admin".equals(log.getTipoRol())){
+                   return "menuAdmin";
+               }
+               else if("Manager".equals(log.getTipoRol())){
+                   return "menuManager";
+               }
+               else{
+                   model.addAttribute("error", "rol Incorrecto");
+               }
             }
         }
 
