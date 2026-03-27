@@ -2,6 +2,8 @@ package com.example.alcaldia.proyecto.AdminTime.Controladores;
 
 
 import com.example.alcaldia.proyecto.AdminTime.clases.Login;
+import com.example.alcaldia.proyecto.AdminTime.clases.Usuarios;
+import com.example.alcaldia.proyecto.AdminTime.services.ServicioDepar.ServiceDepar;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioLogin.Servicelogin;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioUsuario.ServiceUsuario;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +24,7 @@ public  class UsuarioController {
     private final Servicelogin serviLogin;
 
     private final ServiceUsuario user;
+    private final ServiceDepar depar;
 
     @GetMapping("/login")
     public String index(Model model){
@@ -72,10 +75,12 @@ public  class UsuarioController {
     }
 
     @GetMapping("/opciones")
-    public String opciones(@RequestParam String accion){
+    public String opciones(@RequestParam String accion, Model model){
 
         if( "crearUsuario".equals(accion)){
 
+            model.addAttribute("user", new Usuarios());
+            model.addAttribute("depar", depar.findAll());
             return "crearUsuario";
         }
         else if("listarUsuarios".equals(accion)){

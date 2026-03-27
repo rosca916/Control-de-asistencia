@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear usuario</title>
+</head>
+<body>
+<form th:object="@{user}" action="${/crearUsuario}">
+    <label for="nombreCompleto">Nombre completo
+        <input id="nombreCompleto" th:field="*{user.setNombreCompleto()}" type="text" placeholder="Escribe...">
+    </label>
+    <label for="gmail">Ingresa un correo
+        <input id="gmail" type="email" th:field="*{user.setCorreoElectronico()}" placeholder="Correo Electronico">
+    </label>
+    <select th:each="depar : ${depar} " th:field="*{user.getDepar()}" id="">
+        <option th:field="*{depar.getNombreDepar()}"></option>
+    </select>
+
+</form>
+</body>
+</html>
