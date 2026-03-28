@@ -6,17 +6,21 @@
     <title>Crear usuario</title>
 </head>
 <body>
-<form th:object="@{user}" action="${/crearUsuario}">
+<form th:object="${us}" th:action="@{/crearUsuario}">
     <label for="nombreCompleto">Nombre completo
-        <input id="nombreCompleto" th:field="*{user.setNombreCompleto()}" type="text" placeholder="Escribe...">
+        <input id="nombreCompleto" th:field="*{nombreCompleto}" type="text" placeholder="Escribe...">
     </label>
     <label for="gmail">Ingresa un correo
-        <input id="gmail" type="email" th:field="*{user.setCorreoElectronico()}" placeholder="Correo Electronico">
+        <input id="gmail" type="email" th:field="*{correoElectronico}" placeholder="Correo Electronico">
     </label>
-    <select th:each="depar : ${depar} " th:field="*{user.getDepar()}" id="">
-        <option th:field="*{depar.getNombreDepar()}"></option>
-    </select>
-
+    <label>seleciona un departamento
+        <select th:field="*{depar}">
+            <option value="" disabled selected>selecciona...</option>
+            <option th:each="depart : ${departamento}"
+                    th:value="${depart.getIdDepartamento()}"
+                    th:text="${depart.getNombreDepar()}"></option>
+        </select>
+    </label>
 </form>
 </body>
 </html>

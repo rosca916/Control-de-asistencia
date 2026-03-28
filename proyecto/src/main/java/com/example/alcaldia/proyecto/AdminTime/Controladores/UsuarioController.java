@@ -23,7 +23,7 @@ public  class UsuarioController {
 
     private final Servicelogin serviLogin;
 
-    private final ServiceUsuario user;
+    private final ServiceUsuario users;
     private final ServiceDepar depar;
 
     @GetMapping("/login")
@@ -78,9 +78,9 @@ public  class UsuarioController {
     public String opciones(@RequestParam String accion, Model model){
 
         if( "crearUsuario".equals(accion)){
+            model.addAttribute("us",new Usuarios());
+            model.addAttribute("departamento", depar.findAll());
 
-            model.addAttribute("user", new Usuarios());
-            model.addAttribute("depar", depar.findAll());
             return "crearUsuario";
         }
         else if("listarUsuarios".equals(accion)){
@@ -97,18 +97,32 @@ public  class UsuarioController {
     @GetMapping("/listarUsuarios")
     public String ListaUsuario(Model model){
 
-        model.addAttribute("listUser", user.findAll());
+        model.addAttribute("listUser", users.findAll());
         return "listarUsuarios";
     }
 
     @PostMapping("/eliminar")
     public String Elimnar(@RequestParam int id){
-        user.deleteById(id);
+        users.deleteById(id);
          return "redirect:/listarUsuarios";
     }
 
     @GetMapping("/MenuAdmin")
     public String menuAdmin(){
         return "menuAdmin";
+    }
+
+    @GetMapping("/crearUsuario")
+    public String crearUsuario(Model model, Usuarios user){
+
+       if(user != null) {
+           users.save(user);
+       }
+       else {
+           model.addAttribute("UsuarioValido", "Ingresa un usuario valido ");
+            return  "crearUsuario";
+       }
+
+       return "redirect:/MenuAdmin";
     }
 }

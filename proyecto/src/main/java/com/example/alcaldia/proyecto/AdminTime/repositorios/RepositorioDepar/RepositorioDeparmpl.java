@@ -78,7 +78,7 @@ public class RepositorioDeparmpl implements RepositorioDepar{
 
     @Override
     public List<Departamentos> findAll() {
-        String sql  ="SELECT * FROM usuarios";
+        String sql  ="SELECT * FROM departamentos";
 
         return jdbc.query(sql,row);
     }

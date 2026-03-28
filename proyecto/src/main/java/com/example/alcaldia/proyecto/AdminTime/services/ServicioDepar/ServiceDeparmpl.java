@@ -12,24 +12,24 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class ServiceDeparmpl implements ServiceDepar{
 
-    private final RepositorioDepar depar;
+    private final RepositorioDepar depart;
     @Override
-    public Departamentos save(Departamentos depaer) {
-        return null;
+    public Departamentos save(Departamentos depar){
+        return depart.save(depar);
     }
 
     @Override
     public Optional<Departamentos> findById(int id) {
-        return Optional.empty();
+        return depart.findById(id);
     }
 
     @Override
     public List<Departamentos> findAll() {
-        return List.of();
+        return depart.findAll();
     }
 
     @Override
     public void deleteById(int id) {
-
+        depart.deleteById(id);
     }
 }

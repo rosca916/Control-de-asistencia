@@ -16,9 +16,9 @@
     </tr>
 
     <tr th:each="user : ${listUser}">
-        <th th:field="*{user.getIdUsuario()}"></th>
-        <th th:field="*{user.getNombreCompleto()}"></th>
-        <th th:field="*{user.getCorreoElectronico()}"></th>
+        <th th:field="${user.getIdUsuario()}"></th>
+        <th th:field="${user.getNombreCompleto()}"></th>
+        <th th:field="${user.getCorreoElectronico()}"></th>
     </tr>
 </table>
 <br>
