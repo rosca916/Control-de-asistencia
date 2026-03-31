@@ -1,6 +1,5 @@
 package com.example.alcaldia.proyecto.AdminTime.config;
 
-import com.example.alcaldia.proyecto.AdminTime.clases.Login;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioLogin.Servicelogin;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -10,7 +9,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -26,18 +27,25 @@ public class ConfiguracionSecurity {
 
           auth.requestMatchers("/login").permitAll().anyRequest().authenticated()
         ).formLogin(form -> form.loginPage("/login")
-                .defaultSuccessUrl("/MenuAdmin",true).failureUrl("/login"));
+                .defaultSuccessUrl("/MenuAdmin",true)
+                .failureUrl("/login"));
 
         return  httpSecurity.build();
     }
+    @Bean
+    public UserDetailsService userDetailsService(PasswordEncoder passwordEncoder){
 
-    public UserDetailsService segurity(PasswordEncoder pass, Login login){
+        UserDetails user = User.withUsername("admin")
+                .password(passwordEncoder.encode("1234"))
+                .roles("ADMIN")
+                .build();
 
-        Login user = User.withUsername(login.getNombreUsuarios())
-                .password(pass.encode(login.getContrasena()))
-                .roles(login.getTipoRol()).build();
-
-        return serve.save(user);
+        return new InMemoryUserDetailsManager(user);
     }
+    @Bean
+    public PasswordEncoder passwordEncoder() {
 
+        return new BCryptPasswordEncoder();
+
+    }
 }
