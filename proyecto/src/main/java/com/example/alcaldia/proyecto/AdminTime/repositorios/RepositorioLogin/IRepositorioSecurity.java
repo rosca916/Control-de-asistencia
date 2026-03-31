@@ -6,5 +6,5 @@ import java.util.Optional;
 
 public interface IRepositorioSecurity {
 
-    Optional<Login> findId(int id);
+    Optional<Login> finId(String nombre);
 }
