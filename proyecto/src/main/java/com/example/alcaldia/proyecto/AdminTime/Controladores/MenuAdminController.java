@@ -2,6 +2,8 @@ package com.example.alcaldia.proyecto.AdminTime.Controladores;
 
 
 import com.example.alcaldia.proyecto.AdminTime.clases.Usuarios;
+import com.example.alcaldia.proyecto.AdminTime.services.ServiceCargo.ServiceCargo;
+import com.example.alcaldia.proyecto.AdminTime.services.ServiceRol.ServiceRol;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioDepar.ServiceDepar;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioUsuario.ServiceUsuario;
 import lombok.RequiredArgsConstructor;
@@ -14,10 +16,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequiredArgsConstructor
-public  class UsuarioController {
+public  class MenuAdminController {
 
     private final ServiceUsuario users;
     private final ServiceDepar depar;
+    private final ServiceRol rol;
+    private final ServiceCargo carg;
 
     @GetMapping("/opciones")
     public String opciones(@RequestParam String accion, Model model){
@@ -25,6 +29,9 @@ public  class UsuarioController {
         if( "crearUsuario".equals(accion)){
             model.addAttribute("us",new Usuarios());
             model.addAttribute("departamento", depar.findAll());
+            model.addAttribute("rol", rol.findAll());
+            model.addAttribute("cargo", carg.findAll());
+
 
             return "crearUsuario";
         }
@@ -32,10 +39,7 @@ public  class UsuarioController {
 
             return "listarUsuarios";
         }
-        else if ("EliminarUsuario".equals(accion)) {
 
-            return  "EliminarUsuario";
-        }
         return accion;
     }
 

@@ -21,6 +21,24 @@
                     th:text="${depart.getNombreDepar()}"></option>
         </select>
     </label>
+    <label>Ingresa el rol
+
+        <select th:field="*{rol}">
+            <option disabled selected >Selecciona...</option>
+            <option th:each="roles : ${rol}"
+                    th:value="${roles.getIdRol()}"
+                    th:text="${roles.getNombreRol()}"></option>
+        </select>
+    </label>
+
+    <label >
+        <select th:field="*{cargo}">
+            <option disabled selected>Selecciona...</option>
+            <option th:each=" cargos : ${cargo}"
+                    th:value="${cargos.getIdCargo()}"
+                    th:text="${cargos.getNombreCargo()}"></option>
+        </select>
+    </label>
 </form>
 </body>
 </html>
