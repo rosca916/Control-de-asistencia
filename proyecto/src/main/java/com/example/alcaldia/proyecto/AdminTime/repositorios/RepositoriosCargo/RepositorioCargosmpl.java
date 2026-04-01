@@ -42,7 +42,7 @@ public class RepositorioCargosmpl implements RepositorioCargo{
             });
         }
         else{
-            String sql = "UPDATE cargos SET nombreRol = ? WHERE =?";
+            String sql = "UPDATE cargos SET nombreRol = ? WHERE idcargo =?";
 
             jdbc.update(connetion->{
 

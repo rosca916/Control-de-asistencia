@@ -24,7 +24,7 @@ public class RepositorioDeparmpl implements RepositorioDepar{
 
         Departamentos depar = new Departamentos();
 
-        depar.setNombreDepar(row.getString("nombreDepartamento"));
+        depar.setNombreDepar(row.getString("nombreDepar"));
 
         return depar;
     };
@@ -34,7 +34,7 @@ public class RepositorioDeparmpl implements RepositorioDepar{
 
         if(depar.getIdDepartamento() == 0){
 
-            String sql = "INSERT INTO departamentos (nombreDepartamento) VALUES(?)";
+            String sql = "INSERT INTO departamentos (nombreDepar) VALUES(?)";
 
             jdbc.update(connection->{
 
@@ -47,7 +47,7 @@ public class RepositorioDeparmpl implements RepositorioDepar{
         }
         else{
 
-            String sql = "UPDATE departamentos SET nombreDepartamento = ? where idDepartamento = ?";
+            String sql = "UPDATE departamentos SET nombreDepar = ? where idDepartamento = ?";
 
             jdbc.update(connection->{
 

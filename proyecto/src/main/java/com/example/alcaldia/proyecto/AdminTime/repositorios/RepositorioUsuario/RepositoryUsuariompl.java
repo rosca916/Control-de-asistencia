@@ -33,7 +33,7 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
     public Usuarios save(Usuarios user) {
 
       if(user.getIdUsuario() == 0) {
-          String sql = "INSERT INTO Usuarios(nombre_completo, CorreoElectronico) VALUES (?,?)";
+          String sql = "INSERT INTO usuarios(nombre_completo, CorreoElectronico) VALUES (?,?)";
 
           KeyHolder key = new GeneratedKeyHolder();
           jdbc.update(connection ->{
@@ -49,7 +49,7 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
       }
       else {
 
-          String sql = "UPDATE Usuarios SET Nombrecompleto = ?, CorreoElectronico = ? where IdUsuarios = ? ";
+          String sql = "UPDATE usuarios SET Nombrecompleto = ?, CorreoElectronico = ? where IdUsuarios = ? ";
 
           jdbc.update(connection ->{
 
@@ -65,17 +65,9 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
       return user;
     }
 
-//    @Override
-//    public Optional<Usuarios> findByid(int idUsuario) {
-//        String sql = "SELECT * FROM Usuarios WHERE IdUsuarios = ?";
-//
-//        List<Usuarios> user = jdbc.query(sql,rowMapper, idUsuario);
-//
-//        return user.stream().findFirst();
-//    }
     @Override
     public Optional<Usuarios> findByid(int idUsuario) {
-    String sql = "SELECT * FROM Usuarios WHERE IdUsuarios = ?";
+    String sql = "SELECT * FROM usuarios WHERE IdUsuarios = ?";
 
           try{
               return Optional.ofNullable(jdbc.queryForObject(sql,rowMapper,idUsuario));
@@ -89,13 +81,13 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
 
     @Override
     public List<Usuarios> findAll() {
-        String sql = "SELECT * FROM Usuarios";
+        String sql = "SELECT * FROM usuarios";
         return jdbc.query(sql,rowMapper);
     }
 
     @Override
     public void deleteById(int idUser) {
-    String sql = "DELETE FROM Usuarios where idUsuario = ? ";
+    String sql = "DELETE FROM usuarios where idUsuario = ? ";
 
     jdbc.update(sql,idUser);
 

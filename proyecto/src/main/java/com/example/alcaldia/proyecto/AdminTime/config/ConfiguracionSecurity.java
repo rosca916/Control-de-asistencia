@@ -20,7 +20,7 @@ public class ConfiguracionSecurity  {
     public SecurityFilterChain segurity(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.authorizeHttpRequests(auth->
 
-          auth.requestMatchers("/login").permitAll().anyRequest().authenticated()
+          auth.requestMatchers("/login", "/crear").permitAll().anyRequest().authenticated()
         ).formLogin(form -> form.loginPage("/login")
                 .successHandler(access)
                 .failureUrl("/login"));

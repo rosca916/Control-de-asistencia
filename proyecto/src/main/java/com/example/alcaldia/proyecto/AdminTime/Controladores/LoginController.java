@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 @RequiredArgsConstructor
 public class LoginController {
+    private PasswordEncoder pass;
 
     private final Servicelogin serviLogin;
     private final ConfiguracionSecurity security;
@@ -34,7 +35,7 @@ public class LoginController {
     }
 
     @PostMapping("/save")
-    public String crear(@ModelAttribute Login logi, PasswordEncoder pass){
+    public String crear(@ModelAttribute Login logi){
 
         if(logi.getNombreUsuarios() != null && logi.getContrasena() != null && logi.getTipoRol() != null) {
 

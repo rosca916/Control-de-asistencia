@@ -49,7 +49,7 @@ public class RepositoritoRolmpl implements RepositorioRol{
         }
         else{
 
-            String sql = "UPDATE usuario SET nombreROl = ? WHERE idrol = ?";
+            String sql = "UPDATE usuario SET nombreRol = ? WHERE idrol = ?";
 
             jdbc.update(connection->{
 
