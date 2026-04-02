@@ -18,12 +18,14 @@ public class ConfiguracionSecurity  {
 
     @Bean
     public SecurityFilterChain segurity(HttpSecurity httpSecurity) throws Exception {
+        System.out.println("Security.INi");
         httpSecurity.authorizeHttpRequests(auth->
 
-          auth.requestMatchers("/login", "/crear").permitAll().anyRequest().authenticated()
+          auth.requestMatchers("/login/**", "/crear", "/save").permitAll().anyRequest().authenticated()
         ).formLogin(form -> form.loginPage("/login")
                 .successHandler(access)
                 .failureUrl("/login"));
+        System.out.println("Security");
 
         return  httpSecurity.build();
     }

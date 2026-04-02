@@ -18,14 +18,16 @@ public class RepositorioSegurity implements IRepositorioSecurity{
 
         Login log = new Login();
 
-        log.setNombreUsuarios(row.getString("NombreUsuarios"));
+        log.setNombreUsuarios(row.getString("nombreUsuario"));
+        log.setContrasena(row.getString("contrasena"));
+        log.setTipoRol(row.getString("tipoRol"));
 
         return log;
     };
 
     @Override
     public Optional<Login> finId(String nombre) {
-        String sql = "SELECT * FROM login WHERE NombreUsuario = ?";
+        String sql = "SELECT * FROM login WHERE nombreUsuario = ?";
 
         try{
             return Optional.ofNullable(jdbc.queryForObject(sql,row,nombre));
