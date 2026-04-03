@@ -17,10 +17,14 @@ public class IServicioLoginmlp implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        System.out.println("buscando" + username);
 
-        System.out.println("Buscando");
-        Login log = security.finId(username).orElseThrow(()->(new UsernameNotFoundException("Usuario no encontrado")));
-        System.out.println("Buscando despues"+ log);
+
+        Login log = security.finId(username)
+                .orElseThrow(()->(new UsernameNotFoundException("Usuario no encontrado")));
+
+        System.out.println(log.getNombreUsuarios());
+        System.out.println(log.getTipoRol());
 
 
         return User.withUsername(log.getNombreUsuarios())

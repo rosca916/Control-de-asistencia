@@ -11,7 +11,7 @@
 <div id="Padre">
     <div class="caja">
 
-        <form th:object ="${comp}" th:method="post">
+        <form th:object ="${comp}" th:action="@{/login}" th:method="post">
             <label for="User">Usuario
                 <input id="User" type="text" th:field="*{nombreUsuarios}" placeholder="Escribe...">
             </label>

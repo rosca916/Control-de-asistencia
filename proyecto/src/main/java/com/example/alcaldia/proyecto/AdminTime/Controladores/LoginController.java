@@ -20,16 +20,14 @@ public class LoginController {
         return "login";
     }
 
-
-
     @GetMapping("/MenuAdmin")
     public String menuAdmin(){
-        return "menuAdmin";
+        return "redirect:/admin";
     }
 
     @GetMapping("/MenuManager")
     public String MenuManager(){
 
-        return "menuManager";
+        return "redirect:/Manager";
     }
 }

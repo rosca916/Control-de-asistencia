@@ -18,14 +18,19 @@ public class ConfiguracionSecurity  {
 
     @Bean
     public SecurityFilterChain segurity(HttpSecurity httpSecurity) throws Exception {
-        System.out.println("Security.INi");
+
         httpSecurity.authorizeHttpRequests(auth->
 
-          auth.requestMatchers("/login/**", "/crear", "/save").permitAll().anyRequest().authenticated()
+//          auth.requestMatchers("/login/**", "/crear", "/save").permitAll().anyRequest().authenticated()
+                auth.requestMatchers("/login/**","/crear", "/save").permitAll().requestMatchers("/admin/**")
+                        .hasRole("ADMIN").requestMatchers("/Manager/**").hasRole("MANAGER")
+                        .anyRequest().authenticated()
         ).formLogin(form -> form.loginPage("/login")
+                .usernameParameter("nombreUsuario")
+                .passwordParameter("contrasena")
                 .successHandler(access)
                 .failureUrl("/login"));
-        System.out.println("Security");
+
 
         return  httpSecurity.build();
     }
@@ -36,5 +41,4 @@ public class ConfiguracionSecurity  {
         return new BCryptPasswordEncoder();
 
     }
-
 }
