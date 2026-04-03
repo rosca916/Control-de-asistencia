@@ -31,7 +31,7 @@ public  class MenuAdminController {
             model.addAttribute("us",new Usuarios());
             model.addAttribute("departamento", depar.findAll());
             model.addAttribute("rol", rol.findAll());
-            model.addAttribute("cargo", carg.findAll());
+//            model.addAttribute("cargo", carg.findAll());
 
 
             return "crearUsuario";

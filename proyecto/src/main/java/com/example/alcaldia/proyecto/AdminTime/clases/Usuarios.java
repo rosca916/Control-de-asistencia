@@ -20,12 +20,12 @@ public class Usuarios {
     private String correoElectronico;
 
 
-    private Cargos cargo;
+    private int cargo;
 
-    private Rol rol;
+    private int rol;
 
     private List<Asistencia> asis;
 
-    private Departamentos depar;
+    private int depar;
 
 }

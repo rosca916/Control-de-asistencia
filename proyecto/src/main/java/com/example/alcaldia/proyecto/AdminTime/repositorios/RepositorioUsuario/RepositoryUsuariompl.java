@@ -26,6 +26,8 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
 
         usu.setNombreCompleto(ros.getString("nombreCompleto"));
         usu.setCorreoElectronico(ros.getString("CorreoElectronico"));
+        usu.setDepar(ros.getInt("idDepartamento"));
+        usu.setRol(ros.getInt("idRol"));
 
         return usu;
     };
@@ -33,7 +35,7 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
     public Usuarios save(Usuarios user) {
 
       if(user.getIdUsuario() == 0) {
-          String sql = "INSERT INTO usuarios(nombre_completo, CorreoElectronico) VALUES (?,?)";
+          String sql = "INSERT INTO usuarios(nombre_completo, CorreoElectronico, idDepartamento,idRol) VALUES (?,?,?,?)";
 
           KeyHolder key = new GeneratedKeyHolder();
           jdbc.update(connection ->{
@@ -42,6 +44,8 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
 
               ps.setString(1, user.getNombreCompleto());
               ps.setString(2, user.getCorreoElectronico());
+              ps.setInt(3, user.getDepar());
+              ps.setInt(4,user.getRol());
 
 
               return ps;

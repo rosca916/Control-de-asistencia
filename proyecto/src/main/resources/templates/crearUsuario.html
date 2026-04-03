@@ -36,15 +36,15 @@
         </select>
     </label>
     <br>
-    <label >selecciona un cargo
-        <select th:field="*{cargo}">
-            <option value="" disabled selected>Selecciona...</option>
-            <option th:each=" cargos : ${cargo}"
-                    th:value="${cargos.getIdCargo()}"
-                    th:text="${cargos.getNombreCargo()}"></option>
+<!--    <label >selecciona un cargo-->
+<!--        <select th:field="*{cargo}">-->
+<!--            <option value="" disabled selected>Selecciona...</option>-->
+<!--            <option th:each=" cargos : ${cargo}"-->
+<!--                    th:value="${cargos.getIdCargo()}"-->
+<!--                    th:text="${cargos.getNombreCargo()}"></option>-->
 
-        </select>
-    </label>
+<!--        </select>-->
+<!--    </label>-->
     <button type="submit">Guardar</button>
 </form>
 </body>
