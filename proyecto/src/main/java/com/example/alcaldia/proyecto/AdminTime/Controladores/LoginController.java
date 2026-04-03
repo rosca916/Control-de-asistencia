@@ -22,12 +22,12 @@ public class LoginController {
 
     @GetMapping("/MenuAdmin")
     public String menuAdmin(){
-        return "redirect:/admin";
+        return "menuAdmin";
     }
 
     @GetMapping("/MenuManager")
     public String MenuManager(){
 
-        return "redirect:/Manager";
+        return "menuManager";
     }
 }

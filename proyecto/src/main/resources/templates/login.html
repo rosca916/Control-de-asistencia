@@ -13,11 +13,11 @@
 
         <form th:object ="${comp}" th:action="@{/login}" th:method="post">
             <label for="User">Usuario
-                <input id="User" type="text" th:field="*{nombreUsuarios}" placeholder="Escribe...">
+                <input id="User" type="text" name="nombreUsuario" placeholder="Escribe...">
             </label>
             <br>
             <label for="Pass">contraseña
-                <input id="Pass" type="password" th:field="*{contrasena}" placeholder="Escribe...">
+                <input id="Pass" type="password" name="contrasena" placeholder="Escribe...">
             </label>
             <br>
             <input type="radio" th:field="*{tipoRol}" value="Admin">Administrador

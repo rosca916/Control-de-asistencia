@@ -22,15 +22,17 @@ public class AccesoRol implements AuthenticationSuccessHandler {
 
         var auntidad = authentication.getAuthorities();
 
+        System.out.println(auntidad);
+
         for(var user : auntidad){
 
-            if(user.getAuthority().equals("ROLE_ADMIN")){
+            if(user.getAuthority().equals("ROLE_Admin")){
                 System.out.println("menuAdmin");
                 response.sendRedirect("/login/MenuAdmin");
                 return;
             }
-            else if(user.getAuthority().equals("ROLE_MANAGER")){
-
+            else if(user.getAuthority().equals("ROLE_Manager")){
+                System.out.println("MenuManager");
                 response.sendRedirect("/login/MenuManager");
                 return;
             }

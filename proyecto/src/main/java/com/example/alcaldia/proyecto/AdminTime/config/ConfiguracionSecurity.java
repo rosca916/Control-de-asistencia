@@ -23,11 +23,12 @@ public class ConfiguracionSecurity  {
 
 //          auth.requestMatchers("/login/**", "/crear", "/save").permitAll().anyRequest().authenticated()
                 auth.requestMatchers("/login/**","/crear", "/save").permitAll().requestMatchers("/admin/**")
-                        .hasRole("ADMIN").requestMatchers("/Manager/**").hasRole("MANAGER")
+                        .hasRole("Admin").requestMatchers("/Manager/**").hasRole("Manager")
                         .anyRequest().authenticated()
         ).formLogin(form -> form.loginPage("/login")
                 .usernameParameter("nombreUsuario")
                 .passwordParameter("contrasena")
+                .loginProcessingUrl("/login")
                 .successHandler(access)
                 .failureUrl("/login"));
 
