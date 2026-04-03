@@ -6,13 +6,16 @@
     <title>Crear usuario</title>
 </head>
 <body>
-<form th:object="${us}" th:action="@{/crearUsuario}">
+<form th:object="${us}" th:action="@{/crearUsuario}" method="post">
+
     <label for="nombreCompleto">Nombre completo
         <input id="nombreCompleto" th:field="*{nombreCompleto}" type="text" placeholder="Escribe...">
     </label>
+    <br>
     <label for="gmail">Ingresa un correo
         <input id="gmail" type="email" th:field="*{correoElectronico}" placeholder="Correo Electronico">
     </label>
+    <br>
     <label>seleciona un departamento
         <select th:field="*{depar}">
             <option value="" disabled selected>selecciona...</option>
@@ -21,24 +24,28 @@
                     th:text="${depart.getNombreDepar()}"></option>
         </select>
     </label>
+    <br>
     <label>Ingresa el rol
 
         <select th:field="*{rol}">
-            <option disabled selected >Selecciona...</option>
+            <option value="" disabled selected >Selecciona...</option>
             <option th:each="roles : ${rol}"
                     th:value="${roles.getIdRol()}"
                     th:text="${roles.getNombreRol()}"></option>
+
         </select>
     </label>
-
-    <label >
+    <br>
+    <label >selecciona un cargo
         <select th:field="*{cargo}">
-            <option disabled selected>Selecciona...</option>
+            <option value="" disabled selected>Selecciona...</option>
             <option th:each=" cargos : ${cargo}"
                     th:value="${cargos.getIdCargo()}"
                     th:text="${cargos.getNombreCargo()}"></option>
+
         </select>
     </label>
+    <button type="submit">Guardar</button>
 </form>
 </body>
 </html>

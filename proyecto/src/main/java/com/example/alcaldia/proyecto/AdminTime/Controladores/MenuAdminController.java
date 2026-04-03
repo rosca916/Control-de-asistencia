@@ -26,6 +26,7 @@ public  class MenuAdminController {
     @GetMapping("/opciones")
     public String opciones(@RequestParam String accion, Model model){
 
+        System.out.println(accion);
         if( "crearUsuario".equals(accion)){
             model.addAttribute("us",new Usuarios());
             model.addAttribute("departamento", depar.findAll());
@@ -57,7 +58,7 @@ public  class MenuAdminController {
     }
 
 
-    @GetMapping("/crearUsuario")
+    @PostMapping("/crearUsuario")
     public String crearUsuario(Model model, Usuarios user){
 
        if(user != null) {

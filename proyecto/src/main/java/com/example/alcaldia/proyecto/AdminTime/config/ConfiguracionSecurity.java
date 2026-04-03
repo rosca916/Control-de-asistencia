@@ -22,7 +22,7 @@ public class ConfiguracionSecurity  {
         httpSecurity.authorizeHttpRequests(auth->
 
 //          auth.requestMatchers("/login/**", "/crear", "/save").permitAll().anyRequest().authenticated()
-                auth.requestMatchers("/login/**","/crear", "/save").permitAll().requestMatchers("/admin/**")
+                auth.requestMatchers("/login/**","/crear", "/save", "/opciones/**").permitAll().requestMatchers("/admin/**")
                         .hasRole("Admin").requestMatchers("/Manager/**").hasRole("Manager")
                         .anyRequest().authenticated()
         ).formLogin(form -> form.loginPage("/login")
