@@ -52,5 +52,10 @@ public class CrearUsuarioLogin {
         return "redirect:/crear";
 
     }
+    @GetMapping("/error")
+    public String error(){
+
+    return "error";
+    }
 
 }

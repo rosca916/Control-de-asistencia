@@ -16,10 +16,10 @@
         <input id="gmail" type="email" th:field="*{correoElectronico}" placeholder="Correo Electronico">
     </label>
     <br>
-    <label>seleciona un departamento
-        <select th:field="*{depar}">
-            <option value="" disabled selected>selecciona...</option>
-            <option th:each="depart : ${departamento}"
+    <label for="depar">seleciona un departamento
+        <select id="depar" name="depar" th:field="*{depar}">
+<!--            <option value="" disabled selected >selecciona...</option>-->
+            <option th:each="depart : ${departamen}"
                     th:value="${depart.getIdDepartamento()}"
                     th:text="${depart.getNombreDepar()}"></option>
         </select>
@@ -28,14 +28,14 @@
     <label>Ingresa el rol
 
         <select th:field="*{rol}">
-            <option value="" disabled selected >Selecciona...</option>
-            <option th:each="roles : ${rol}"
+<!--            <option value="" disabled selected >Selecciona...</option>-->
+            <option th:each="roles : ${role}"
                     th:value="${roles.getIdRol()}"
                     th:text="${roles.getNombreRol()}"></option>
 
         </select>
     </label>
-    <br>
+<!--    <br>-->
 <!--    <label >selecciona un cargo-->
 <!--        <select th:field="*{cargo}">-->
 <!--            <option value="" disabled selected>Selecciona...</option>-->

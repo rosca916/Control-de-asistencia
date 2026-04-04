@@ -27,21 +27,19 @@ public  class MenuAdminController {
     public String opciones(@RequestParam String accion, Model model){
 
         System.out.println(accion);
-        if( "crearUsuario".equals(accion)){
+        if("crearUsuario".equals(accion)){
             model.addAttribute("us",new Usuarios());
-            model.addAttribute("departamento", depar.findAll());
-            model.addAttribute("rol", rol.findAll());
-//            model.addAttribute("cargo", carg.findAll());
-
-
+            model.addAttribute("departamen", depar.findAll());
+            model.addAttribute("role", rol.findAll());
             return "crearUsuario";
+
         }
         else if("listarUsuarios".equals(accion)){
 
             return "listarUsuarios";
         }
 
-        return accion;
+        return "redirect:/MenuAdmin";
     }
 
     @GetMapping("/listarUsuarios")
@@ -60,6 +58,8 @@ public  class MenuAdminController {
 
     @PostMapping("/crearUsuario")
     public String crearUsuario(Model model, Usuarios user){
+
+        System.out.println(user.getRol());
 
        if(user != null) {
            users.save(user);
