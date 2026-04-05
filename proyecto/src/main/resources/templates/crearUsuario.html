@@ -17,11 +17,11 @@
     </label>
     <br>
     <label for="depar">seleciona un departamento
-        <select id="depar" name="depar" th:field="*{departamento}">
-<!--            <option value="" disabled selected >selecciona...</option>-->
+        <select id="depar" th:field="*{departamento}" >
             <option th:each="depart : ${departamen}"
                     th:value="${depart.getIdDepartamento()}"
-                    th:text="${depart.getNombreDepar()}"></option>
+                    th:text="${depart.getNombreDepar()}" >
+            </option>
         </select>
     </label>
     <br>
@@ -35,16 +35,6 @@
 
         </select>
     </label>
-<!--    <br>-->
-<!--    <label >selecciona un cargo-->
-<!--        <select th:field="*{cargo}">-->
-<!--            <option value="" disabled selected>Selecciona...</option>-->
-<!--            <option th:each=" cargos : ${cargo}"-->
-<!--                    th:value="${cargos.getIdCargo()}"-->
-<!--                    th:text="${cargos.getNombreCargo()}"></option>-->
-
-<!--        </select>-->
-<!--    </label>-->
     <button type="submit">Guardar</button>
 </form>
 </body>

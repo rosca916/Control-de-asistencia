@@ -1,8 +1,8 @@
 package com.example.alcaldia.proyecto.AdminTime.Controladores;
 
 
+import com.example.alcaldia.proyecto.AdminTime.clases.Login;
 import com.example.alcaldia.proyecto.AdminTime.clases.Usuarios;
-import com.example.alcaldia.proyecto.AdminTime.services.ServiceCargo.ServiceCargo;
 import com.example.alcaldia.proyecto.AdminTime.services.ServiceRol.ServiceRol;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioDepar.ServiceDepar;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioUsuario.ServiceUsuario;
@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -21,7 +22,6 @@ public  class MenuAdminController {
     private final ServiceUsuario users;
     private final ServiceDepar depar;
     private final ServiceRol rol;
-    private final ServiceCargo carg;
 
     @GetMapping("/opciones")
     public String opciones(@RequestParam String accion, Model model){
@@ -38,6 +38,11 @@ public  class MenuAdminController {
 
             return "listarUsuarios";
         }
+        else if("crear".equals(accion)){
+             model.addAttribute("login", new Login());
+
+            return "usuarionuevo";
+        }
 
         return "redirect:/MenuAdmin";
     }
@@ -46,6 +51,8 @@ public  class MenuAdminController {
     public String ListaUsuario(Model model){
 
         model.addAttribute("listUser", users.findAll());
+        model.addAttribute("ListDepar", depar.findAll());
+        model.addAttribute("listRol", rol.findAll());
         return "listarUsuarios";
     }
 
@@ -57,18 +64,15 @@ public  class MenuAdminController {
 
 
     @PostMapping("/crearUsuario")
-    public String crearUsuario(Model model, Usuarios user){
+    public String crearUsuario(Model model,@ModelAttribute("us") Usuarios user){
 
-        System.out.println(user.getRoles());
-
-       if(user != null) {
+       if(!user.getNombreCompleto().isEmpty()) {
            users.save(user);
+           return "redirect:/login/MenuAdmin";
        }
        else {
            model.addAttribute("UsuarioValido", "Ingresa un usuario valido ");
             return  "crearUsuario";
        }
-
-       return "redirect:/MenuAdmin";
     }
 }

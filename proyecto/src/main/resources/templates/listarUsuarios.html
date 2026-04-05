@@ -8,17 +8,25 @@
 <body>
 <h1>Lista de usuarios</h1>
 
-<table>
+<table border="1">
     <tr>
         <th>Id</th>
         <th>Nombre completo</th>
         <th>Correo electronico</th>
+        <th>Departamento</th>
+        <th>Rol</th>
     </tr>
 
     <tr th:each="user : ${listUser}">
-        <th th:field="${user.getIdUsuario()}"></th>
-        <th th:field="${user.getNombreCompleto()}"></th>
-        <th th:field="${user.getCorreoElectronico()}"></th>
+        <th th:text="${user.getIdUsuario()}"></th>
+        <th th:text="${user.getNombreCompleto()}"></th>
+        <th th:text="${user.getCorreoElectronico()}"></th>
+        <th th:each=" d : ${ListDepar}"
+            th:if=" ${user.getDepartamento()} == ${d.getIdDepartamento()} "
+            th:text="${d.getNombreDepar()}"></th>
+        <th th:each=" r : ${listRol}"
+            th:if=" ${user.getRoles()} == ${r.getIdRol()}"
+            th:text="${r.getNombreRol()}"></th>
     </tr>
 </table>
 <br>
@@ -29,7 +37,7 @@
     </label>
 </form>
 
-<form th:action="@{/MenuAdmin}" method="get">
+<form th:action="@{/login/MenuAdmin}" method="get">
     <button>Volver al menu</button>
 </form>
 </body>

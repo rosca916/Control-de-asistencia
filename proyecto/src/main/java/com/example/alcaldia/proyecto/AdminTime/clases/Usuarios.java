@@ -13,7 +13,7 @@ import java.util.List;
 public class Usuarios {
 
 
-    private int IdUsuario;
+    private int idUsuario;
 
     private String nombreCompleto;
 

@@ -24,6 +24,7 @@ public class RepositorioDeparmpl implements RepositorioDepar{
 
         Departamentos depar = new Departamentos();
 
+        depar.setIdDepartamento(row.getInt("idDepartamento"));
         depar.setNombreDepar(row.getString("nombreDepar"));
 
         return depar;

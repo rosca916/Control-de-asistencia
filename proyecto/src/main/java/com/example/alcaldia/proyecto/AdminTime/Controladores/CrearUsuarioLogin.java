@@ -47,7 +47,7 @@ public class CrearUsuarioLogin {
 
             serviLogin.save(log);
 
-            return "redirect:/login";
+            return "redirect:/login/MenuAdmin";
         }
         return "redirect:/crear";
 

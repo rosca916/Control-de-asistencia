@@ -20,17 +20,10 @@
                 <input id="Pass" type="password" name="contrasena" placeholder="Escribe...">
             </label>
             <br>
-            <input type="radio" th:field="*{tipoRol}" value="Admin">Administrador
-            <input type="radio" th:field="*{tipoRol}" value="Manager">Manager
-            <br>
             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
             <button type="submit">Ingresar</button>
 
         </form>
-
-        <a th:href="@{/crear}">Crear usuario
-        </a>
-    </div>
 </div>
 </body>
 </html>

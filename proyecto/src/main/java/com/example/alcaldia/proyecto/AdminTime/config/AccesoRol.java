@@ -18,21 +18,17 @@ public class AccesoRol implements AuthenticationSuccessHandler {
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
                                         Authentication authentication)
             throws IOException, ServletException {
-        System.out.println("Access");
+
 
         var auntidad = authentication.getAuthorities();
-
-        System.out.println(auntidad);
 
         for(var user : auntidad){
 
             if(user.getAuthority().equals("ROLE_Admin")){
-                System.out.println("menuAdmin");
                 response.sendRedirect("/login/MenuAdmin");
                 return;
             }
             else if(user.getAuthority().equals("ROLE_Manager")){
-                System.out.println("MenuManager");
                 response.sendRedirect("/login/MenuManager");
                 return;
             }

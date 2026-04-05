@@ -23,7 +23,7 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
 
        Usuarios usu = new Usuarios();
 
-
+        usu.setIdUsuario(ros.getInt("idUsuario"));
         usu.setNombreCompleto(ros.getString("nombreCompleto"));
         usu.setCorreoElectronico(ros.getString("CorreoElectronico"));
         usu.setDepartamento(ros.getInt("idDepartamento"));
@@ -46,10 +46,6 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
               ps.setString(2, user.getCorreoElectronico());
               ps.setInt(3, user.getDepartamento());
               ps.setInt(4,user.getRoles());
-              System.out.println("nombre: " + user.getNombreCompleto());
-              System.out.println("correo: " + user.getCorreoElectronico());
-              System.out.println("id departamento " + user.getDepartamento());
-              System.out.println("id roles " + user.getRoles());
               return ps;
           },key);
       }

@@ -23,6 +23,7 @@ public class RepositoritoRolmpl implements RepositorioRol{
 
         Rol rol = new Rol();
 
+        rol.setIdRol(row.getInt("idRol"));
         rol.setNombreRol(row.getString("nombreRol"));
 
         return rol;
