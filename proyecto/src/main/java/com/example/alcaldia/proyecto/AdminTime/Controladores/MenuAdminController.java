@@ -59,7 +59,7 @@ public  class MenuAdminController {
     @PostMapping("/crearUsuario")
     public String crearUsuario(Model model, Usuarios user){
 
-        System.out.println(user.getRol());
+        System.out.println(user.getRoles());
 
        if(user != null) {
            users.save(user);

@@ -17,7 +17,7 @@
     </label>
     <br>
     <label for="depar">seleciona un departamento
-        <select id="depar" name="depar" th:field="*{depar}">
+        <select id="depar" name="depar" th:field="*{departamento}">
 <!--            <option value="" disabled selected >selecciona...</option>-->
             <option th:each="depart : ${departamen}"
                     th:value="${depart.getIdDepartamento()}"
@@ -27,9 +27,9 @@
     <br>
     <label>Ingresa el rol
 
-        <select th:field="*{rol}">
-<!--            <option value="" disabled selected >Selecciona...</option>-->
-            <option th:each="roles : ${role}"
+        <select th:field="*{roles}">
+            <option th:placeholder="Selecciona..."
+                    th:each="roles : ${role}"
                     th:value="${roles.getIdRol()}"
                     th:text="${roles.getNombreRol()}"></option>
 

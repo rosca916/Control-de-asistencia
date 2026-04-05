@@ -22,10 +22,10 @@ public class Usuarios {
 
     private int cargo;
 
-    private int rol;
+    private int roles;
 
     private List<Asistencia> asis;
 
-    private int depar;
+    private int departamento;
 
 }
