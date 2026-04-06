@@ -17,7 +17,7 @@
         <th>Rol</th>
     </tr>
 
-    <tr th:each="user : ${listUser}">
+    <tr th:each="user : ${User}">
         <th th:text="${user.getIdUsuario()}"></th>
         <th th:text="${user.getNombreCompleto()}"></th>
         <th th:text="${user.getCorreoElectronico()}"></th>

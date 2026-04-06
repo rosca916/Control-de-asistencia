@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Listar usuarios</title>
+</head>
+<body>
+<table border="1">
+    <tr>
+        <td>Identificador</td>
+        <td>NombreCompleto</td>
+        <td>Departamento</td>
+    </tr>
+    <tr th:each="user : ${listUs}">
+        <td th:text="${user.getIdUsuario()}"></td>
+        <td th:text="${user.getNombreCompleto()}"></td>
+        <td th:each=" de : ${dep}"
+            th:if="${user.getDepartamento() == de.getIdDepartamento()}"
+            th:text="${de.getNombreDepar()}"></td>
+    </tr>
+</table>
+<br>
+
+<form th:action="@{/listDepar}"></form>
+<label for="selec">Filtrar por departamento
+    <select id="selec" name="depart">
+        <option  th:each=" d :${dep}"
+                 th:value="${d.getIdDepartamento()}"
+                 th:text="${d.getNombreDepar()}"></option>
+    </select>
+</label>
+
+<form th:action="@{/login/MenuManager}">
+    <button type="submit">Volver al menu</button>
+</form>
+
+</body>
+</html>

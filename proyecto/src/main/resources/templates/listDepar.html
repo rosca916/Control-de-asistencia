@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ListDepar</title>
+</head>
+<body>
+<table>
+    <tr>
+        <td>identificador</td>
+        <td>Departamento</td>
+        <td>NombreCompleto</td>
+        <td>Rol</td>
+    </tr>
+
+    <tr th:each="d : ${depar}">
+        <th th:text="${d.getIdDepartamento()}"></th>
+        <th th:text="${d.getNombreDepar()}"></th>
+        <th th:each="u : ${us}"
+            th:if=" ${d.getIdDepartamento() == u.getDepartamento()}"
+            th:text="${u.getNombreCompleto()}"></th>
+        <th th:each="u : ${us}"
+            th:if=" ${d.getIdDepartamento() == u.getDepartamento()}"
+            th:text="${u.getRoles()}"></th>
+    </tr>
+</table>
+</body>
+</html>

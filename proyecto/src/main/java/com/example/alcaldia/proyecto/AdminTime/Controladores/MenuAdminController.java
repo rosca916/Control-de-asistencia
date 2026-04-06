@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
+
 
 @Controller
 @RequiredArgsConstructor
@@ -36,7 +38,7 @@ public  class MenuAdminController {
         }
         else if("listarUsuarios".equals(accion)){
 
-            return "listarUsuarios";
+            return "redirect:/listarUsuarios";
         }
         else if("crear".equals(accion)){
              model.addAttribute("login", new Login());
@@ -50,7 +52,9 @@ public  class MenuAdminController {
     @GetMapping("/listarUsuarios")
     public String ListaUsuario(Model model){
 
-        model.addAttribute("listUser", users.findAll());
+        List<Usuarios> user = users.findAll();
+
+        model.addAttribute("User", user);
         model.addAttribute("ListDepar", depar.findAll());
         model.addAttribute("listRol", rol.findAll());
         return "listarUsuarios";
