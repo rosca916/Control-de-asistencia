@@ -19,7 +19,6 @@ public class Usuarios {
 
     private String correoElectronico;
 
-
     private int cargo;
 
     private int roles;

@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
@@ -23,14 +24,20 @@ public class MenuManager {
         return "listarUsuarioManager";
     }
 
-    @GetMapping("/ListDepar")
-    public String ListDepar(Model model,@RequestParam String depart){
-
+    @GetMapping("/listDepar")
+    public String ListDepar(Model model,@RequestParam int depart){
+        System.out.println(depart);
+        model.addAttribute("iden", depart);
         model.addAttribute("depar",depar.findAll());
         model.addAttribute("us", user.findAll());
 
         return "listDepar";
 
+    }
+    @GetMapping("/listUsers/{id}")
+    public String ListUserManager(Model model,@PathVariable int id){
+         model.addAttribute("list", user.findByid(id));
+        return "ListUsers";
     }
 
 

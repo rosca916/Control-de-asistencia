@@ -6,24 +6,28 @@
     <title>ListDepar</title>
 </head>
 <body>
-<table>
+<table border="1">
     <tr>
-        <td>identificador</td>
-        <td>Departamento</td>
-        <td>NombreCompleto</td>
-        <td>Rol</td>
+        <th>identificador</th>
+        <th>Departamento</th>
+        <th>NombreCompleto</th>
     </tr>
 
-    <tr th:each="d : ${depar}">
-        <th th:text="${d.getIdDepartamento()}"></th>
-        <th th:text="${d.getNombreDepar()}"></th>
-        <th th:each="u : ${us}"
+    <tr th:each="d : ${depar}"  th:if="${d.getIdDepartamento() == iden}">
+
+        <td th:text="${d.getIdDepartamento()}"></td>
+
+        <td th:text="${d.getNombreDepar()}"></td>
+
+        <td>
+            <div th:each="u : ${us}"
             th:if=" ${d.getIdDepartamento() == u.getDepartamento()}"
-            th:text="${u.getNombreCompleto()}"></th>
-        <th th:each="u : ${us}"
-            th:if=" ${d.getIdDepartamento() == u.getDepartamento()}"
-            th:text="${u.getRoles()}"></th>
+            th:text="${u.getNombreCompleto()}"></div>
+        </td>
     </tr>
 </table>
+<form th:action="@{/ListUser}">
+    <button type="submit">Volver al menu</button>
+</form>
 </body>
 </html>

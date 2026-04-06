@@ -8,9 +8,9 @@
 <body>
     <p>Ocurrio un error, toca el boton para volver...</p>
 
-    <form th:action="@{/login/MenuAdmin}" method="get">
-        <label for="">Toca el boton para volver
-            <button type="submit">Volver</button>
+    <form th:action="@{/login}" method="get">
+        <label for="error">Toca el boton para volver
+            <button id="error" type="submit">Volver</button>
         </label>
     </form>
 </body>

@@ -22,7 +22,7 @@
 </table>
 <br>
 
-<form th:action="@{/listDepar}"></form>
+<form th:action="@{/listDepar}" method="get">
 <label for="selec">Filtrar por departamento
     <select id="selec" name="depart">
         <option  th:each=" d :${dep}"
@@ -30,6 +30,15 @@
                  th:text="${d.getNombreDepar()}"></option>
     </select>
 </label>
+    <button type="submit">Filtrar</button>
+</form>
+
+<form th:action="@{/listUsers/{id}}" method="get">
+    <label for="id">Buscar usuario
+    <input id="id" type="number" name="id" placeholder="Ingresa un numero...">
+        <button type="submit">Buscar</button>
+    </label>
+</form>
 
 <form th:action="@{/login/MenuManager}">
     <button type="submit">Volver al menu</button>
