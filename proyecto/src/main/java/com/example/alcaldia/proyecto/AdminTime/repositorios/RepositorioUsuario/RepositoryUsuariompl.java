@@ -69,7 +69,7 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
 
     @Override
     public Optional<Usuarios> findByid(int idUsuario) {
-    String sql = "SELECT * FROM usuarios WHERE IdUsuarios = ?";
+    String sql = "SELECT * FROM usuarios WHERE idUsuario = ?";
 
           try{
               return Optional.ofNullable(jdbc.queryForObject(sql,rowMapper,idUsuario));

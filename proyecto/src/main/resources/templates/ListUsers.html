@@ -6,7 +6,7 @@
     <title>Usuario</title>
 </head>
 <body>
-<form action="">
+<form th:action="@{/ListUser}">
     <table border="1">
         <thead>
         <tr>
@@ -14,19 +14,25 @@
             <th>Nombre completo</th>
             <th>Correo Electronico</th>
             <th>Departamento</th>
-            <rol>Rol</rol>
+            <th>Rol</th>
         </tr>
         </thead>
         <tbody>
-<!--        <tr th:object="${list}">-->
-<!--            <td th:text="*{idUsuario}"></td>-->
-<!--            <td th:text="*{nombreCompleto}"></td>-->
-<!--            <td th:text="*{correoElectronico}"></td>-->
-<!--            <td th:text="*{departamento}"></td>-->
-<!--            <td th:text="*{roles}"></td>-->
+        <tr th:object="${obj}">
+            <td th:text="*{idUsuario}"></td>
+            <td th:text="*{nombreCompleto}"></td>
+            <td th:text="*{correoElectronico}"></td>
+            <td th:each=" dep: ${de}"
+                th:if=" ${dep.getIdDepartamento()} == *{departamento}"
+                th:text="${dep.getNombreDepar()}"></td>
+            <td th:each=" r : ${ro}"
+                th:if="${r.getIdRol()} == *{roles}"
+                    th:text="${r.getNombreRol()}"></td>
         </tr>
         </tbody>
     </table>
+
+    <button type="submit"> Volver al Menu</button>
 </form>
 
 </body>
