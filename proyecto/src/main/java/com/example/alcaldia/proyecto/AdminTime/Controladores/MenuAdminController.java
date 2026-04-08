@@ -1,6 +1,7 @@
 package com.example.alcaldia.proyecto.AdminTime.Controladores;
 
 
+import com.example.alcaldia.proyecto.AdminTime.Email.ServiceEmail;
 import com.example.alcaldia.proyecto.AdminTime.clases.Login;
 import com.example.alcaldia.proyecto.AdminTime.clases.Usuarios;
 import com.example.alcaldia.proyecto.AdminTime.services.ServiceRol.ServiceRol;
@@ -25,6 +26,7 @@ public  class MenuAdminController {
     private final ServiceDepar depar;
     private final ServiceRol rol;
 
+    ServiceEmail server;
     @GetMapping("/opciones")
     public String opciones(@RequestParam String accion, Model model){
 
@@ -68,10 +70,11 @@ public  class MenuAdminController {
 
 
     @PostMapping("/crearUsuario")
-    public String crearUsuario(Model model,@ModelAttribute("us") Usuarios user){
+    public String crearUsuario(Model model,@ModelAttribute("us") Usuarios user) throws Exception {
 
        if(!user.getNombreCompleto().isEmpty()) {
            users.save(user);
+           server.EnvioEmail(user);
            return "redirect:/login/MenuAdmin";
        }
        else {
