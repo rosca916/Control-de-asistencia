@@ -14,6 +14,9 @@ public class GeneradorQr {
 
     public Path generadorQr(Usuarios us) throws Exception{
 
+        String nameFile = String.format("%s.png",us.getNombreCompleto());
+        String ruta ="C:\\Users\\IF503\\OneDrive\\Documentos\\QRS\\";
+
         ObjectMapper obj = new ObjectMapper();
 
         String Json = obj.writeValueAsString(us);
@@ -22,8 +25,7 @@ public class GeneradorQr {
 
         BitMatrix bit = qr.encode(Json, BarcodeFormat.QR_CODE, 200,200);
 
-        Path pa = FileSystems.getDefault()
-                .getPath("C:\\Users\\IF503\\OneDrive\\Documentos\\QRS\\%s.png",us.getNombreCompleto());
+        Path pa = FileSystems.getDefault().getPath(ruta,nameFile);
         MatrixToImageWriter.writeToPath(bit,"PNG", pa);
 
         return pa;

@@ -26,9 +26,10 @@ public class ServiceEmail {
         props.put("mail.smtp.starttls.enable", "true");
         props.put("mail.smtp.host", "smtp.gmail.com");
         props.put("mail.smtp.port", "587");
+        props.put("mail.smtp.ssl.trust", "smtp.gmail.com");
 
         final String myEmail = "og400589@gmail.com";
-        final String password ="1113782590Oscar";
+        final String password ="jvec muid euds chsc";
 
         Session session = Session.getInstance(props, new Authenticator() {
             @Override
@@ -44,11 +45,12 @@ public class ServiceEmail {
             message.setFrom(new InternetAddress(myEmail));
             message.setRecipients(Message.RecipientType.TO,
                     InternetAddress.parse(us.getCorreoElectronico()));
+            message.setSubject("Tu Código QR de Acceso");
 
             Multipart mul = new MimeMultipart();
 
             MimeBodyPart text = new MimeBodyPart();
-            text.setText("Hola Señor/Señora "+ us.getNombreCompleto() + " se te envio tu QR con el que te" +
+            text.setText("Hola Señor/Señora "+ us.getNombreCompleto() + " se te envio tu QR con el que te " +
                     "reportaras tu asistenica, Gracias!!!");
 
             MimeBodyPart file = new MimeBodyPart();
@@ -57,6 +59,7 @@ public class ServiceEmail {
             mul.addBodyPart(text);
             mul.addBodyPart(file);
 
+            message.setContent(mul);
 
             Transport.send(message);
             System.out.println("Correo enviado con éxito");

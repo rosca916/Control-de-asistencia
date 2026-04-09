@@ -26,7 +26,7 @@ public  class MenuAdminController {
     private final ServiceDepar depar;
     private final ServiceRol rol;
 
-    ServiceEmail server;
+
     @GetMapping("/opciones")
     public String opciones(@RequestParam String accion, Model model){
 
@@ -71,8 +71,9 @@ public  class MenuAdminController {
 
     @PostMapping("/crearUsuario")
     public String crearUsuario(Model model,@ModelAttribute("us") Usuarios user) throws Exception {
+        ServiceEmail server = new ServiceEmail();
 
-       if(!user.getNombreCompleto().isEmpty()) {
+        if(!user.getNombreCompleto().isEmpty()) {
            users.save(user);
            server.EnvioEmail(user);
            return "redirect:/login/MenuAdmin";
