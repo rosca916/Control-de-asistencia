@@ -1,5 +1,6 @@
 package com.example.alcaldia.proyecto.AdminTime.services.Rfid;
 
+import com.example.alcaldia.proyecto.AdminTime.Controladores.MenuAdminController;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -43,7 +44,7 @@ public class lectorRFid {
             ResponseAPDU response = channel.transmit(command);
 
             String uid = bytesToHex(response.getData());
-
+            MenuAdminController.rfid(uid);
             System.out.println("UID: " + uid);
 
             // 🔥 AQUÍ LO ENVÍAS AL FRONTEND

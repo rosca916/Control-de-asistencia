@@ -83,9 +83,9 @@ public  class MenuAdminController {
             return  "crearUsuario";
        }
     }
-    @GetMapping("/datos")
-    public String rfid(){
 
+    public static String rfid(String iud){
+        System.out.println(iud);
         return "lecto";
     }
 }
