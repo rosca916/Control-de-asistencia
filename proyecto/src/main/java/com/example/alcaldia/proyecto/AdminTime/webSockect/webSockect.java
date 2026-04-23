@@ -19,7 +19,7 @@ public class webSockect {
 
         @Override
         public void registerStompEndpoints(StompEndpointRegistry registry) {
-            registry.addEndpoint("/rfid-websocket")
+            registry.addEndpoint("/ws")
                     .setAllowedOriginPatterns("*")
                     .withSockJS();
         }

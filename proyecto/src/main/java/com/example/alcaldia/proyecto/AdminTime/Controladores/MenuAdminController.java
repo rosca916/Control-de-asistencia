@@ -83,4 +83,9 @@ public  class MenuAdminController {
             return  "crearUsuario";
        }
     }
+    @GetMapping("/datos")
+    public String rfid(){
+
+        return "lecto";
+    }
 }

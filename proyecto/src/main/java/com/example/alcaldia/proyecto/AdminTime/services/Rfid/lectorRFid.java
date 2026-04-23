@@ -31,7 +31,7 @@ public class lectorRFid {
 
         while (true) {
 
-            terminal.waitForCardPresent();
+            terminal.waitForCardPresent(0);
 
             Card card = terminal.connect("*");
             CardChannel channel = card.getBasicChannel();
@@ -50,7 +50,7 @@ public class lectorRFid {
             messagingTemplate.convertAndSend("/topic/rfid", uid);
 
             card.disconnect(false);
-            terminal.waitForCardAbsent();
+            terminal.waitForCardAbsent(0);
         }
     }
 
