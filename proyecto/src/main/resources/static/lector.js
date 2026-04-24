@@ -7,9 +7,8 @@ stompClient.connect({},function (){
 
         const uid = message.body;
 
-        document.getElementById("u").value = uid;
+        const input = document.getElementById("u").value = uid;
 
-        const input = document.getElementById("uidInput");
         if (input) {
             input.value = uid;
         }
