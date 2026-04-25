@@ -8,6 +8,7 @@
 <body>
 <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+
 <form th:object="${us}" th:action="@{/crearUsuario}" method="post">
 
     <label for="nombreCompleto">Nombre completo
@@ -37,8 +38,8 @@
 
         </select>
     </label>
-    <label for="">Id Rfid:
-        <input type="text" id="u" name="u" placeholder="Pasa la tarjeta" readonly>
+    <label for="u">Id Rfid:
+        <input type="text" th:field="*{rfid}" id="u" name="u" placeholder="Pasa la tarjeta" readonly>
 
     </label>
 

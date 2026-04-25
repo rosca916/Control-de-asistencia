@@ -4,8 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.ZonedDateTime;
-import java.util.List;
+import java.time.LocalDateTime;
 
 
 @Data
@@ -14,11 +13,8 @@ import java.util.List;
 public class Asistencia {
 
 
-    private int IdAsistenical;
+    private LocalDateTime fecha_hora;
 
-    private ZonedDateTime fecha_hora;
-
-    private List<Usuarios> user;
-
+    private int user;
 
 }

@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
+import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
@@ -23,8 +23,10 @@ public class Usuarios {
 
     private int roles;
 
-    private List<Asistencia> asis;
+    private LocalDateTime asis;
 
     private int departamento;
+
+    private String rfid;
 
 }

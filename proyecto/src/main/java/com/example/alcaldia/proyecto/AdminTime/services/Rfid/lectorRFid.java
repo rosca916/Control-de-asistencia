@@ -1,5 +1,6 @@
 package com.example.alcaldia.proyecto.AdminTime.services.Rfid;
 
+import com.example.alcaldia.proyecto.AdminTime.Controladores.ControllerRfid;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -9,7 +10,6 @@ import javax.smartcardio.*;
 
 @Service
 public class lectorRFid {
-
     @Autowired
     private SimpMessagingTemplate messagingTemplate;
 
@@ -60,6 +60,9 @@ public class lectorRFid {
 
                 if (uid != null && !uid.isEmpty()) {
                     System.out.println("UID: " + uid);
+
+                    ControllerRfid rfid = new ControllerRfid();
+                    rfid.guardarAsistencia(uid);
                     messagingTemplate.convertAndSend("/topic/rfid", uid);
                 } else {
                     System.out.println("No se leyó correctamente");
