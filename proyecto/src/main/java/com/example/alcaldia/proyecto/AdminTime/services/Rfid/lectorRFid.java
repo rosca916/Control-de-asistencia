@@ -13,6 +13,9 @@ public class lectorRFid {
     @Autowired
     private SimpMessagingTemplate messagingTemplate;
 
+    @Autowired
+    private ControllerRfid rfid;
+
     @PostConstruct
     public void iniciar() {
         new Thread(this::ciclo).start();
@@ -34,7 +37,6 @@ public class lectorRFid {
 
         TerminalFactory factory = TerminalFactory.getDefault();
 
-        // 🔥 Validar lector
         if (factory.terminals().list().isEmpty()) {
             System.out.println("No hay lector conectado");
             dormir(2000);
@@ -61,7 +63,7 @@ public class lectorRFid {
                 if (uid != null && !uid.isEmpty()) {
                     System.out.println("UID: " + uid);
 
-                    ControllerRfid rfid = new ControllerRfid();
+
                     rfid.guardarAsistencia(uid);
                     messagingTemplate.convertAndSend("/topic/rfid", uid);
                 } else {

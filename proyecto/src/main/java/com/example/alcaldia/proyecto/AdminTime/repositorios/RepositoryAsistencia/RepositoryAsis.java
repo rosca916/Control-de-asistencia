@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.PreparedStatement;
 import java.sql.Timestamp;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -45,7 +45,7 @@ public class RepositoryAsis implements InterfaceAsis{
     }
 
     @Override
-    public Optional<Asistencia> findid(int idAsis) {
+    public Optional<Asistencia> findid(LocalDate idAsis) {
         String sql = " SELECT * FROM control_entrada where fecha_hora = ?";
 
         try{
@@ -62,7 +62,7 @@ public class RepositoryAsis implements InterfaceAsis{
     }
 
     @Override
-    public void DeleteFindid(LocalDateTime date) {
+    public void DeleteFindid(LocalDate date) {
         String sql = " DELETE FROM control_entrada where fecha_hora = ?";
         jdbc.update(sql, date);
 

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Generador de Reportes</title>
+</head>
+<body>
+    <div th:if="*{listAsis != null}">
+        <table border="1" >
+            <tr>
+                <th>IdUsuerio</th>
+                <th>NombreCompleto</th>
+                <th>Fecha y hora</th>
+            </tr>
+
+            <tr th:each="a : ${listAsis}" >
+                <td th:each="us : *{listUser}"
+                    th:if="*{a.getUser() == us.getIdUsuario()}"
+                    th:text="*{us.getIdUsuario()}"></td>
+                <td th:each="us : *{listUser}"
+                    th:if="*{a.getUser() == us.getIdUsuario()}"
+                    th:text="*{us.getNombreCompleto()}"></td>
+                <td th:text="*{a.getFecha_hora()}"></td>
+            </tr>
+        </table>
+
+        <form th:action="@{/buscar}" method="get">
+            <label for="busca">Ingresa una fecha de busqueda
+            <input id="busca" name="fecha" type="date" placeholder="Busca una fecha..">
+            </label>
+            <label for="id">
+                <input id="id" name="idUser" type="number" placeholder="Ingresa el numero de empleado que busca">
+            </label>
+            <button type="submit">Buscar</button>
+        </form>
+        <form th:action="@{/login/MenuManager}" method="get">
+            <button type="submit">Volver al menu</button>
+        </form>
+    </div>
+    
+    <div th:if="*{nuevaList != null}">
+        <table border="1">
+
+            <tr>
+                <th>idUsuario</th>
+                <th>Nombre Completo</th>
+                <th>Fecha y hora</th>
+            </tr>
+            <tr th:each=" as : ${nuevaList}">
+                <td th:each=" u : ${lisUser}"
+                    th:if="*{as.getUser() == u.getIdUsuario()}"
+                    th:text="*{u.getIdUsuario()}"></td>
+                <td th:each=" u : ${lisUser}"
+                    th:if="*{as.getUser() == u.getIdUsuario()}"
+                th:text="*{u.getNombreCompleto()}"></td>
+                <td th:text="*{as.getFecha_hora()}"></td>
+            </tr>
+        </table>
+        <form th:action="@{/reporte}">
+        <button type="submit">volver...</button>
+    </div>
+</form>
+</body>
+</html>

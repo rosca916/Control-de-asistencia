@@ -2,15 +2,15 @@ package com.example.alcaldia.proyecto.AdminTime.repositorios.RepositoryAsistenci
 
 import com.example.alcaldia.proyecto.AdminTime.clases.Asistencia;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
 public interface InterfaceAsis {
 
     Asistencia save(Asistencia asis);
-    Optional<Asistencia> findid(int idAsis);
+    Optional<Asistencia> findid(LocalDate idAsis);
     List<Asistencia> findAll();
-    void DeleteFindid( LocalDateTime idAsis);
+    void DeleteFindid( LocalDate idAsis);
 
 }
