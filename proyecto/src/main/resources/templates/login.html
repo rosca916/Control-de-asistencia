@@ -4,26 +4,26 @@
     <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login</title>
-<!--    <link rel="stylesheet" th:href="@{/style.css}">-->
+    <link rel="stylesheet" th:href="@{/estiloLogin.css}">
 </head>
 <body>
-<h1>Login</h1>
-<div id="Padre">
-    <div class="caja">
+    <h1 id="login">Login</h1>
+    <div id="Padre">
+        <div class="caja">
 
-        <form th:object ="${comp}" th:action="@{/login}" th:method="post">
-            <label for="User">Usuario
-                <input id="User" type="text" name="nombreUsuario" placeholder="Escribe...">
-            </label>
-            <br>
-            <label for="Pass">contraseña
-                <input id="Pass" type="password" name="contrasena" placeholder="Escribe...">
-            </label>
-            <br>
-            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
-            <button type="submit">Ingresar</button>
+            <form th:object ="${comp}" th:action="@{/login}" th:method="post">
+                <label for="User">Usuario
+                    <input id="User" type="text" name="nombreUsuario" placeholder="Escribe...">
+                </label>
+                <br>
+                <label for="Pass">contraseña
+                    <input id="Pass" type="password" name="contrasena" placeholder="Escribe...">
+                </label>
+                <br>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit">Ingresar</button>
 
-        </form>
-</div>
+            </form>
+    </div>
 </body>
 </html>

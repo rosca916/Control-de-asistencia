@@ -2,22 +2,26 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+
+    <link rel="stylesheet" th:href="@{/styleMenuAdmin.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Menu admin</title>
 </head>
 <body>
-<h1>Menu administrador</h1>
+<div class="contenedor">
+    <h1>Menu administrador</h1>
 
-<form th:action="@{/opciones}" th:method="get">
+    <form th:action="@{/opciones}" th:method="get">
 
-    <button id="CrearUsuario" name="accion" value="crearUsuario">Crear usuario</button>
-    <button id="listar" name="accion" value="listarUsuarios">Listar usuarios</button>
-    <button id="crear" name ="accion" value="crear"> Crear Usuario login</button>
-</form>
+        <button id="CrearUsuario" name="accion" value="crearUsuario">Crear usuario</button>
+        <button id="listar" name="accion" value="listarUsuarios">Listar usuarios</button>
+        <button id="crear" name ="accion" value="crear"> Crear Usuario login</button>
+    </form>
 
-<form th:action="@{/login}">
-    <button>Cerrar sesion</button>
-</form>
+    <form th:action="@{/login}">
+        <button>Cerrar sesion</button>
+    </form>
+</div>
 
 </body>
 </html>
