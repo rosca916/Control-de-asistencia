@@ -11,14 +11,20 @@
     <tr>
         <td>Identificador</td>
         <td>NombreCompleto</td>
+        <td>Correo Electronico</td>
         <td>Departamento</td>
+        <td>Rol</td>
     </tr>
     <tr th:each="user : ${listUs}">
         <td th:text="${user.getIdUsuario()}"></td>
         <td th:text="${user.getNombreCompleto()}"></td>
+        <td th:text="${user.getCorreoElectronico()}"></td>
         <td th:each=" de : ${dep}"
             th:if="${user.getDepartamento() == de.getIdDepartamento()}"
             th:text="${de.getNombreDepar()}"></td>
+        <td th:each="lis : ${listRol}"
+            th:if="${lis.getIdRol() == user.getRoles()}"
+            th:text="${lis.getNombreRol()}"></td>
     </tr>
 </table>
 <br>

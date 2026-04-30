@@ -32,6 +32,7 @@ public class MenuManager {
 
         model.addAttribute("listUs", user.findAll());
         model.addAttribute("dep", depar.findAll());
+        model.addAttribute("listRol", r.findAll());
         return "listarUsuarioManager";
     }
 
@@ -82,6 +83,11 @@ public class MenuManager {
 
         return "ReporteAsis";
     }
+
+//    public ResponseEntity<byte[]> crearExcel(){
+//
+//
+//        }
 
 
 }
