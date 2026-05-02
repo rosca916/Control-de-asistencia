@@ -1,5 +1,6 @@
 package com.example.alcaldia.proyecto.AdminTime.Controladores;
 
+import com.example.alcaldia.proyecto.AdminTime.CreateExcel.ExcelTable;
 import com.example.alcaldia.proyecto.AdminTime.clases.Asistencia;
 import com.example.alcaldia.proyecto.AdminTime.clases.Usuarios;
 import com.example.alcaldia.proyecto.AdminTime.repositorios.RepositoryAsistencia.InterfaceAsis;
@@ -8,14 +9,21 @@ import com.example.alcaldia.proyecto.AdminTime.services.ServicioDepar.ServiceDep
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioUsuario.ServiceUsuario;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.ListableBeanFactory;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequiredArgsConstructor
@@ -71,6 +79,7 @@ public class MenuManager {
         List<Asistencia> listA = asis.findAll();
         List<Asistencia> nueva= new ArrayList<>();
         model.addAttribute("lisUser", user.findAll());
+        model.addAttribute("idUsuario", idUser);
 
         for (Asistencia a : listA){
 
@@ -83,11 +92,20 @@ public class MenuManager {
 
         return "ReporteAsis";
     }
+    @GetMapping("/ExportExcel/{id}")
+    public ResponseEntity<byte[]> crearExcel(@PathVariable int  id) throws IOException {
 
-//    public ResponseEntity<byte[]> crearExcel(){
-//
-//
-//        }
+        List<Map<String,Object>> list = asis.ExportExcel(id);
+        ByteArrayInputStream archivo = ExcelTable.genererExcel(list);
+
+        HttpHeaders http = new HttpHeaders();
+
+        http.add("Content-Disposition","attachmen; filname= Reporte.xlsx");
+
+        return ResponseEntity.ok().headers(http).contentType(MediaType.
+                parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")).
+                body(archivo.readAllBytes());
+        }
 
 
 }

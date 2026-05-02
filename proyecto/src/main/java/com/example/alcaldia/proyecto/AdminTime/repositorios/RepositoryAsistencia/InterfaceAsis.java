@@ -4,6 +4,7 @@ import com.example.alcaldia.proyecto.AdminTime.clases.Asistencia;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public interface InterfaceAsis {
@@ -12,5 +13,6 @@ public interface InterfaceAsis {
     Optional<Asistencia> findid(LocalDate idAsis);
     List<Asistencia> findAll();
     void DeleteFindid( LocalDate idAsis);
+    List<Map<String,Object>> ExportExcel (int id);
 
 }

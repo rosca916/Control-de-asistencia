@@ -11,6 +11,7 @@ import java.sql.PreparedStatement;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Repository
@@ -67,4 +68,18 @@ public class RepositoryAsis implements InterfaceAsis{
         jdbc.update(sql, date);
 
     }
+    @Override
+    public List<Map<String,Object>> ExportExcel(int id){
+        String sql = "SELECT usuarios.idUsuario, usuarios.nombreCompleto, usuarios.correoElectronico, departamentos.nombreDepar,\n" +
+                "roles.nombreRol, control_entrada.fecha_hora from usuarios \n" +
+                "INNER JOIN departamentos on (departamentos.idDepartamento = usuarios.idDepartamento)\n" +
+                "INNER JOIN roles on (usuarios.idRol = roles.idRol)\n" +
+                "INNER JOIN control_entrada on (control_entrada.id_usuario = usuarios.idUsuario)\n" +
+                "WHERE usuarios.idUsuario = ?";
+
+         List<Map<String,Object>> lis = jdbc.queryForList(sql,id);
+
+         return lis;
+    }
+
 }
