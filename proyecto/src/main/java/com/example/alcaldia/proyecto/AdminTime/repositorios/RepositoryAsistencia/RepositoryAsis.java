@@ -69,17 +69,39 @@ public class RepositoryAsis implements InterfaceAsis{
 
     }
     @Override
-    public List<Map<String,Object>> ExportExcel(int id){
+    public List<Map<String,Object>> ExportExcel(int id, String fecha){
         String sql = "SELECT usuarios.idUsuario, usuarios.nombreCompleto, usuarios.correoElectronico, departamentos.nombreDepar,\n" +
                 "roles.nombreRol, control_entrada.fecha_hora from usuarios \n" +
                 "INNER JOIN departamentos on (departamentos.idDepartamento = usuarios.idDepartamento)\n" +
                 "INNER JOIN roles on (usuarios.idRol = roles.idRol)\n" +
                 "INNER JOIN control_entrada on (control_entrada.id_usuario = usuarios.idUsuario)\n" +
-                "WHERE usuarios.idUsuario = ?";
+                "WHERE usuarios.idUsuario = ? AND date(control_entrada.fecha_hora) = ?;";
 
-         List<Map<String,Object>> lis = jdbc.queryForList(sql,id);
+         List<Map<String,Object>> lis = jdbc.queryForList(sql,id,fecha);
 
          return lis;
+    }
+    @Override
+    public List<Map<String,Object>> consultaTodo (){
+        String sql = "SELECT usuarios.idUsuario, usuarios.nombreCompleto, usuarios.correoElectronico,\n" +
+                "departamentos.nombreDepar,roles.nombreRol, control_entrada.fecha_hora from usuarios\n" +
+                "INNER JOIN control_entrada on (control_entrada.id_usuario = usuarios.idUsuario)\n" +
+                "INNER JOIN departamentos on (departamentos.idDepartamento = usuarios.idDepartamento)\n" +
+                "INNER JOIN roles on (roles.idRol = usuarios.idRol)";
+
+        return jdbc.queryForList(sql);
+    }
+    @Override
+    public List<Map<String,Object>> consultaPorfechaId(int id, String fecha){
+        String sql = "SELECT usuarios.idUsuario, usuarios.nombreCompleto, usuarios.correoElectronico,\n" +
+                "departamentos.nombreDepar,roles.nombreRol, control_entrada.fecha_hora from usuarios\n" +
+                "INNER JOIN control_entrada on (control_entrada.id_usuario = usuarios.idUsuario)\n" +
+                "INNER JOIN departamentos on (departamentos.idDepartamento = usuarios.idDepartamento)\n" +
+                "INNER JOIN roles on (roles.idRol = usuarios.idRol)\n" +
+                "WHERE usuarios.idUsuario = ? AND date(control_entrada.fecha_hora) = ?;";
+
+        return jdbc.queryForList(sql,id,fecha);
+
     }
 
 }

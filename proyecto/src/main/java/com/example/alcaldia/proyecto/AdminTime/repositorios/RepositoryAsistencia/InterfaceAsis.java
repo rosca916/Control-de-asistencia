@@ -13,6 +13,8 @@ public interface InterfaceAsis {
     Optional<Asistencia> findid(LocalDate idAsis);
     List<Asistencia> findAll();
     void DeleteFindid( LocalDate idAsis);
-    List<Map<String,Object>> ExportExcel (int id);
+    List<Map<String,Object>> ExportExcel (int id, String fecha);
+    List<Map<String,Object>> consultaTodo ();
+    List<Map<String,Object>> consultaPorfechaId (int id, String fecha);
 
 }

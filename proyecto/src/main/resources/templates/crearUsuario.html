@@ -6,46 +6,67 @@
     <link rel="stylesheet" th:href="@{/styleCrearUser.css}">
     <title>Crear usuario</title>
 </head>
+
 <body>
+<img id="escudo" th:src="@{/Escudo_LaUnionValle.gif}">
 <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<div id="Padre">
+    <div class="caja">
+        <h2>Crear Usuario</h2>
 
+    </div>
+</div>
 <form th:object="${us}" th:action="@{/crearUsuario}" method="post">
-
-    <label for="nombreCompleto">Nombre completo
-        <input id="nombreCompleto" th:field="*{nombreCompleto}" type="text" placeholder="Escribe...">
-    </label>
+    <div class="campo">
+        <label for="nombreCompleto">Nombre completo
+            <input id="nombreCompleto" th:field="*{nombreCompleto}" type="text" placeholder="Escribe...">
+        </label>
+    </div>
     <br>
-    <label for="gmail">Ingresa un correo
-        <input id="gmail" type="email" th:field="*{correoElectronico}" placeholder="Correo Electronico">
-    </label>
+    <div class="campo">
+        <label for="gmail">Ingresa un correo
+            <input id="gmail" type="email" th:field="*{correoElectronico}" placeholder="Correo Electronico">
+        </label>
+    </div>
     <br>
-    <label for="depar">seleciona un departamento
-        <select id="depar" th:field="*{departamento}" >
-            <option th:each="depart : ${departamen}"
-                    th:value="${depart.getIdDepartamento()}"
-                    th:text="${depart.getNombreDepar()}" >
-            </option>
-        </select>
-    </label>
+    <div class="campo">
+        <label for="depar">seleciona un departamento
+            <select id="depar" th:field="*{departamento}" >
+                <option th:each="depart : ${departamen}"
+                        th:value="${depart.getIdDepartamento()}"
+                        th:text="${depart.getNombreDepar()}" >
+                </option>
+            </select>
+        </label>
+    </div>
     <br>
-    <label>Ingresa el rol
+    <div class="campo">
+        <label>Ingresa el rol
 
-        <select th:field="*{roles}">
-            <option th:placeholder="Selecciona..."
-                    th:each="roles : ${role}"
-                    th:value="${roles.getIdRol()}"
-                    th:text="${roles.getNombreRol()}"></option>
+            <select th:field="*{roles}">
+                <option th:placeholder="Selecciona..."
+                        th:each="roles : ${role}"
+                        th:value="${roles.getIdRol()}"
+                        th:text="${roles.getNombreRol()}"></option>
 
-        </select>
-    </label>
-    <label for="u">Id Rfid:
-        <input type="text" th:field="*{rfid}" id="u" name="u" placeholder="Pasa la tarjeta" readonly>
+            </select>
+        </label>
+    </div>
+    <div class="campo">
+        <label for="u">Id Rfid:
+            <input type="text" th:field="*{rfid}" id="u" name="u" placeholder="Pasa la tarjeta" readonly>
 
-    </label>
+        </label>
+    </div>
 
     <button type="submit">Guardar</button>
 </form>
+<form th:action="@{/login/MenuAdmin}" method="get">
+
+    <button type="submit">Volver al  menu</button>
+</form>
+
 <script src="lector.js"></script>
 </body>
 </html>

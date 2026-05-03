@@ -1,88 +1,165 @@
-body {
+/* Configuración general */
+* {
+    box-sizing: border-box;
     margin: 0;
-    padding: 20px;
+    padding: 0;
     font-family: Arial, sans-serif;
-    background: #f4f6f9;
 }
 
-/* Título */
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative; /* Permite posicionar el escudo respecto a la pantalla */
+    padding: 30px 20px;
+}
+
+/* Escudo fijado arriba a la izquierda */
+#escudo {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    height: 150px; /* Tamaño institucional consistente */
+    width: auto;
+}
+
+/* Título principal */
 h1 {
+    color: #006847; /* Verde de la bandera de La Unión */
+    font-size: 2.2rem;
+    font-weight: bold;
     text-align: center;
-    margin-bottom: 30px;
-    color: #333;
+    margin-top: 90px; /* Espacio para que el título no tape el escudo */
+    margin-bottom: 25px;
 }
 
-/* Tabla */
+/* Estilo para la Tabla */
 table {
-    width: 90%;
-    margin: auto;
+    width: 100%;
+    max-width: 900px;
     border-collapse: collapse;
-    background: white;
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
-    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
     overflow: hidden;
+    border: none; /* Quitamos el borde 1 original visualmente para que sea más moderno */
+    margin-bottom: 25px;
 }
 
-/* Encabezados */
-th {
-    background: #4facfe;
-    color: white;
-    padding: 12px;
-    text-align: center;
+/* Fila de encabezados de la tabla */
+table tr:first-child {
+    background-color: #006847; /* Verde institucional */
+    border-bottom: 4px solid #FFCD00; /* Amarillo de la bandera */
 }
 
-/* Celdas */
-td {
-    padding: 10px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
+table th {
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: left;
 }
 
-/* Filas alternas */
-tr:nth-child(even) {
-    background: #f9f9f9;
+/* Filas de datos de la tabla */
+table tr:not(:first-child) {
+    border-bottom: 1px solid #eeeeee;
+    transition: background-color 0.2s ease;
 }
 
-/* Hover */
-tr:hover {
-    background: #eef5ff;
+table tr:not(:first-child):hover {
+    background-color: #f1f8f5; /* Sutil tono verde al pasar el mouse */
 }
 
-/* Formularios */
+/* Estilo para las celdas de datos */
+table tr:not(:first-child) th {
+    color: #444444;
+    font-weight: normal;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+/* Formularios inferiores */
 form {
-    text-align: center;
-    margin-top: 20px;
+    width: 100%;
+    max-width: 900px;
+    background-color: #ffffff;
+    padding: 20px 30px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #FFCD00; /* Detalle amarillo de la bandera */
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-/* Input eliminar */
-#eliminar {
-    padding: 8px;
-    width: 200px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
+/* Estilo para el formulario de Volver al menú */
+form[action*="MenuAdmin"] {
+    background: none;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    justify-content: center;
+}
+
+/* Etiquetas del formulario */
+label {
+    width: 100%;
+    color: #333333;
+    font-size: 0.92rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Separación ordenada entre texto, input y botón */
+    flex-wrap: wrap;
+}
+
+/* Campos de entrada */
+input[type="number"] {
+    flex: 1;
+    min-width: 150px;
+    max-width: 250px;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    background-color: #fafafa;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+input[type="number"]:focus {
+    border-color: #006847;
+    background-color: #ffffff;
 }
 
 /* Botones */
 button {
-    padding: 10px 15px;
-    margin-left: 10px;
+    padding: 11px 25px;
+    background-color: #006847; /* Verde de la bandera */
+    color: #ffffff;
     border: none;
-    border-radius: 6px;
-    background: #4facfe;
-    color: white;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
 }
 
 button:hover {
-    background: #2f80ed;
+    background-color: #004d34; /* Verde más oscuro */
 }
 
-/* Botón volver */
-form:last-child button {
-    background: #6c757d;
+/* Botón específico para Volver al menú */
+form[action*="MenuAdmin"] button {
+    background-color: #555555; /* Color neutral para diferenciar del botón de eliminar */
+    max-width: 300px;
+    width: 100%;
 }
 
-form:last-child button:hover {
-    background: #495057;
+form[action*="MenuAdmin"] button:hover {
+    background-color: #333333;
 }

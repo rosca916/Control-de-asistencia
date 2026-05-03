@@ -1,78 +1,93 @@
-/* Reset básico */
-body {
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    height: 100vh;
+}
+
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
     display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+
+body > img {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    height: 150px;
+    width: auto;
+}
+
+
+.contenedor {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    flex: 1;
+    padding: 20px;
+    margin-top: 100px;
 }
 
-/* Contenedor principal */
-body > * {
-    text-align: center;
-}
 
-/* Título */
 h1 {
-    color: white;
-    margin-bottom: 30px;
-    font-size: 35px;
-    letter-spacing: 1px;
-}
-
-/* Formularios */
-form {
-    margin-bottom: 20px;
-}
-
-/* Botones generales */
-button {
-    width: 220px;
-    padding: 12px;
-    margin: 10px;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    cursor: pointer;
-    transition: 0.3s;
+    text-align: center;
+    color: #006847;
+    font-size: 2.2rem;
+    margin-bottom: 25px;
     font-weight: bold;
 }
 
-/* Botones principales */
-#CrearUsuario {
-    background: #00c9a7;
-    color: white;
+
+form {
+    background-color: #ffffff;
+    padding: 25px 35px;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid #FFCD00;
+    margin-bottom: 20px;
 }
 
-#listar {
-    background: #ffc75f;
-    color: black;
+
+button {
+    width: 100%;
+    padding: 13px;
+    background-color: #006847;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-bottom: 15px;
 }
 
-#crear {
-    background: #4facfe;
-    color: white;
+
+form button:last-of-type {
+    margin-bottom: 0;
 }
 
-/* Botón cerrar sesión */
-form:last-child button {
-    background: #ff6b6b;
-    color: white;
-}
-
-/* Hover */
 button:hover {
-    transform: scale(1.05);
-    opacity: 0.9;
+    background-color: #004d34;
 }
 
-/* Sombra tipo tarjeta */
-form:first-of-type {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+button:active {
+    transform: scale(0.98);
+}
+
+
+.btn-cerrar {
+    background-color: #555555;
+}
+
+.btn-cerrar:hover {
+    background-color: #333333;
 }

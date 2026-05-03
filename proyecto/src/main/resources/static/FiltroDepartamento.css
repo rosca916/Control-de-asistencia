@@ -1,76 +1,111 @@
-body {
+/* Configuración general */
+* {
+    box-sizing: border-box;
     margin: 0;
-    padding: 20px;
+    padding: 0;
     font-family: Arial, sans-serif;
-    background: #f4f6f9;
 }
 
-/* Título opcional si luego agregas uno */
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative; /* Para posicionar el escudo */
+    padding: 30px 20px;
 }
 
-/* Tabla */
+/* Escudo fijado en la esquina superior izquierda */
+#escudo {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    height: 150px; /* Tamaño institucional */
+    width: auto;
+}
+
+/* Estilo para la Tabla */
 table {
-    width: 85%;
-    margin: auto;
+    width: 100%;
+    max-width: 850px;
     border-collapse: collapse;
-    background: white;
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-/* Encabezados */
-th {
-    background: #00c9a7;
-    color: white;
-    padding: 12px;
-    text-align: center;
-}
-
-/* Celdas */
-td {
-    padding: 10px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
-}
-
-/* Filas alternas */
-tr:nth-child(even) {
-    background: #f9f9f9;
-}
-
-/* Hover */
-tr:hover {
-    background: #eefaf7;
-}
-
-/* Lista de usuarios dentro de la celda */
-td div {
-    background: #f1f1f1;
-    margin: 5px 0;
-    padding: 5px;
-    border-radius: 5px;
-}
-
-/* Botón */
-form {
-    text-align: center;
-    margin-top: 25px;
-}
-
-button {
-    padding: 10px 15px;
-    border: none;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     border-radius: 6px;
-    background: #6c757d;
-    color: white;
+    overflow: hidden;
+    border: none; /* Oculta visualmente el border="1" original */
+    margin-top: 110px; /* Espacio para que no tape el escudo */
+    margin-bottom: 30px;
+}
+
+/* Fila de encabezados de la tabla */
+table tr:first-child {
+    background-color: #006847; /* Verde de la bandera de La Unión */
+    border-bottom: 4px solid #FFCD00; /* Amarillo de la bandera */
+}
+
+table th {
+    padding: 14px 18px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Filas de datos de la tabla */
+table tr:not(:first-child) {
+    border-bottom: 1px solid #eeeeee;
+    transition: background-color 0.2s ease;
+}
+
+table tr:not(:first-child):hover {
+    background-color: #f1f8f5; /* Sutil tono verde al pasar el mouse */
+}
+
+/* Celdas de datos */
+table td {
+    padding: 14px 18px;
+    color: #444444;
+    font-size: 0.9rem;
+    vertical-align: top;
+}
+
+/* Formato para la lista de nombres completos dentro de la celda */
+table td div {
+    padding: 3px 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+table td div:last-child {
+    border-bottom: none; /* Remueve la línea punteada del último nombre */
+}
+
+/* Formulario para el botón volver */
+form {
+    width: 100%;
+    max-width: 850px;
+    display: flex;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+/* Botón Volver */
+button {
+    width: 100%;
+    max-width: 320px;
+    padding: 12px 25px;
+    background-color: #555555; /* Color neutral para volver */
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
 }
 
 button:hover {
-    background: #495057;
+    background-color: #333333;
 }

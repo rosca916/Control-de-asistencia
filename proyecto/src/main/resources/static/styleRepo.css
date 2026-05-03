@@ -1,0 +1,182 @@
+/* Configuración general */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative; /* Permite posicionar el escudo respecto a la pantalla */
+    padding: 30px 20px;
+}
+
+/* Escudo institucional arriba a la izquierda */
+#escudo {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    height: 150px; /* Tamaño consistente */
+    width: auto;
+}
+
+/* Contenedores principales (bloques th:if) */
+div[th\:if] {
+    width: 100%;
+    max-width: 950px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 100px; /* Margen para no chocar con el escudo */
+}
+
+/* Estilo para las Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    overflow: hidden;
+    border: none; /* Moderniza quitando el border="1" visualmente */
+    margin-bottom: 25px;
+}
+
+/* Encabezados de la tabla */
+table tr:first-child {
+    background-color: #006847; /* Verde de la bandera */
+    border-bottom: 4px solid #FFCD00; /* Amarillo de la bandera */
+}
+
+table th {
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Celdas de datos */
+table td {
+    padding: 12px 16px;
+    color: #444444;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* Filas de datos con efecto hover */
+table tr:not(:first-child):hover {
+    background-color: #f1f8f5; /* Sutil tono verde al pasar el mouse */
+}
+
+/* Formularios de Búsqueda y Acciones */
+form {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 20px 30px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #FFCD00; /* Detalle amarillo de la bandera */
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Formularios secundarios de retorno o descarga (Sin fondo de caja blanca) */
+form[action*="MenuManager"],
+form[action*="reporte"],
+form[action*="ExportExcel"] {
+    background: none;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+/* Para cuando los botones de volver y generar reporte están juntos */
+div[th\:if="${Lisfech != null}"] form {
+    display: inline-flex;
+    width: auto;
+    margin: 5px 10px;
+}
+
+/* Etiquetas del formulario */
+label {
+    color: #333333;
+    font-size: 0.92rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+/* Inputs de búsqueda (Fecha y Número) */
+input[type="date"],
+input[type="number"] {
+    flex: 1;
+    min-width: 160px;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    background-color: #fafafa;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:focus {
+    border-color: #006847;
+    background-color: #ffffff;
+}
+
+/* Botones */
+button {
+    padding: 11px 25px;
+    background-color: #006847; /* Verde de la bandera */
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+}
+
+button:hover {
+    background-color: #004d34; /* Verde más oscuro */
+}
+
+/* Botón específico de Volver al menú o Volver atrás */
+form[action*="MenuManager"] button,
+form[action*="reporte"] button {
+    background-color: #555555; /* Color neutral */
+    max-width: 320px;
+    width: 100%;
+}
+
+form[action*="MenuManager"] button:hover,
+form[action*="reporte"] button:hover {
+    background-color: #333333;
+}
+
+/* Botón de Generar Reporte en Excel */
+form[action*="ExportExcel"] button {
+    background-color: #1f7244; /* Verde excel institucional */
+    max-width: 320px;
+    width: 100%;
+}
+
+form[action*="ExportExcel"] button:hover {
+    background-color: #154c2d;
+}

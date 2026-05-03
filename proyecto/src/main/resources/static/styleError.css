@@ -1,48 +1,93 @@
-body {
+¿/* Configuración general */
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #ff6b6b, #ff4757);
-    height: 100vh;
+}
+
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    position: relative; /* Base para el posicionamiento del escudo */
+    padding: 20px;
 }
 
-/* Caja central */
-.contenedor {
-    background: white;
-    padding: 40px;
-    border-radius: 15px;
+/* Escudo institucional fijado arriba a la izquierda */
+#escudo {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    height: 75px; /* Tamaño consistente de la alcaldía */
+    width: auto;
+}
+
+/* Mensaje de error principal (Parte superior de la tarjeta) */
+body > p {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 20px 10px 20px;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid #d9534f; /* Borde rojo sutil para indicar alerta/error */
+    color: #d9534f;
+    font-size: 1.1rem;
+    font-weight: bold;
     text-align: center;
-    box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
-    width: 300px;
+    margin-top: 80px; /* Evita que choque visualmente con el escudo */
 }
 
-/* Icono grande */
-.icono {
-    font-size: 50px;
-    margin-bottom: 15px;
-}
-
-/* Texto */
-p {
-    color: #333;
+/* Formulario (Parte inferior de la tarjeta) */
+form {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 20px 35px 20px;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-bottom: 20px;
-    font-size: 16px;
 }
 
-/* Botón */
+/* Etiqueta dentro del formulario */
+label {
+    width: 100%;
+    color: #555555;
+    font-size: 0.9rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* Espacio uniforme entre el texto y el botón */
+}
+
+/* Botón de volver */
 button {
-    padding: 10px 20px;
+    width: 90%;
+    max-width: 280px;
+    padding: 12px;
+    background-color: #006847; /* Verde de la bandera de La Unión */
+    color: #ffffff;
     border: none;
-    border-radius: 8px;
-    background: #ff6b6b;
-    color: white;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, transform 0.1s ease;
 }
 
 button:hover {
-    background: #e84141;
+    background-color: #004d34; /* Verde más oscuro */
+}
+
+button:active {
+    transform: scale(0.98);
 }

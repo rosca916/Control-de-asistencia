@@ -1,85 +1,154 @@
-body {
+/* Configuración general */
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #43cea2, #185a9d);
-    height: 100vh;
+}
+
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
 }
 
-/* Contenedor principal */
-form:first-of-type {
-    background: white;
-    padding: 35px;
-    border-radius: 15px;
-    width: 320px;
-    box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+/* Escudo fijado en la esquina superior izquierda */
+#escudo {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    height: 75px; /* Tamaño institucional */
+    width: auto;
 }
 
-/* Labels */
-label {
+/* Formulario principal de creación (Simula la caja blanca) */
+form[action*="save"] {
+    background-color: #ffffff;
+    padding: 35px 30px;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 400px; /* Tamaño compacto y elegante */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid #FFCD00; /* Amarillo de la bandera */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 90px; /* Espacio para no chocar con el escudo */
+    margin-bottom: 20px;
+}
+
+/* Título simulado o texto descriptivo en la parte superior */
+form[action*="save"]::before {
+    content: "Registrar Usuario Login";
     display: block;
-    margin-bottom: 15px;
+    color: #006847; /* Verde de la bandera */
+    font-size: 1.7rem;
     font-weight: bold;
-    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
 }
 
-/* Inputs */
+/* Contenedores de etiquetas e inputs */
+label {
+    width: 90%;
+    color: #333333;
+    font-size: 0.88rem;
+    font-weight: bold;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+}
+
+/* Ocultar los saltos de línea innecesarios para un diseño más limpio */
+form br {
+    display: none;
+}
+
+/* Inputs de texto y password */
 input[type="text"],
 input[type="password"] {
     width: 100%;
     padding: 10px;
-    margin-top: 5px;
-    border: none;
-    border-bottom: 2px solid #ccc;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    background-color: #fafafa;
     outline: none;
-    transition: 0.3s;
+    transition: all 0.2s ease;
 }
 
-/* Focus */
-input:focus {
-    border-bottom: 2px solid #43cea2;
+/* Efecto foco en los inputs */
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #006847; /* Borde verde institucional */
+    background-color: #ffffff;
+    box-shadow: 0 0 5px rgba(0, 104, 71, 0.15);
 }
 
-/* Radios */
+/* Estilos para los Radio Buttons */
 input[type="radio"] {
-    margin: 10px 5px 10px 10px;
+    margin-right: 6px;
+    margin-left: 15px;
+    accent-color: #006847; /* Color verde institucional al seleccionarlo */
+    cursor: pointer;
 }
 
-/* Botón principal */
-form:first-of-type button {
-    width: 100%;
+/* Sección de los radio buttons para darles un espaciado limpio */
+form[action*="save"] input[type="radio"]:first-of-type {
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* Botón de creación principal */
+button[type="submit"] {
+    width: 90%;
     padding: 12px;
-    background: #43cea2;
+    background-color: #006847; /* Verde de la bandera */
+    color: #ffffff;
     border: none;
-    color: white;
-    font-size: 16px;
-    border-radius: 8px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
 }
 
-form:first-of-type button:hover {
-    background: #2ebd91;
+button[type="submit"]:hover {
+    background-color: #004d34; /* Verde más oscuro */
 }
 
-/* Botón volver */
-form:last-of-type {
-    position: absolute;
-    bottom: 20px;
+/* Formulario secundario (Volver al menú) */
+form[action*="MenuAdmin"] {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
 }
 
-form:last-of-type button {
-    padding: 10px 15px;
-    background: #555;
-    color: white;
+form[action*="MenuAdmin"] button {
+    width: 90%;
+    padding: 11px;
+    background-color: #555555; /* Gris oscuro neutro */
+    color: #ffffff;
     border: none;
-    border-radius: 6px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: bold;
     cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
 }
 
-form:last-of-type button:hover {
-    background: #333;
+form[action*="MenuAdmin"] button:hover {
+    background-color: #333333;
 }

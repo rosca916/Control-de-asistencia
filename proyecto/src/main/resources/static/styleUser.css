@@ -1,58 +1,91 @@
-body {
+/* Configuración general */
+* {
+    box-sizing: border-box;
     margin: 0;
-    padding: 20px;
+    padding: 0;
     font-family: Arial, sans-serif;
-    background: #f4f6f9;
 }
 
-/* Contenedor */
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative; /* Permite ubicar el escudo respecto a la pantalla */
+    padding: 30px 20px;
+}
+
+/* Escudo institucional arriba a la izquierda */
+#escudo {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    height: 150px; /* Tamaño consistente */
+    width: auto;
+}
+
+/* Formulario que contiene la tabla y el botón */
 form {
-    width: 80%;
-    margin: auto;
-    text-align: center;
+    width: 100%;
+    max-width: 850px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 110px; /* Margen para evitar chocar con el escudo */
 }
 
-/* Tabla */
+/* Estilo para la Tabla */
 table {
     width: 100%;
     border-collapse: collapse;
-    background: white;
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
-    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
     overflow: hidden;
-    margin-bottom: 20px;
+    border: none; /* Moderniza quitando el border="1" visualmente */
+    margin-bottom: 30px;
 }
 
-/* Encabezado */
-th {
-    background: #4facfe;
-    color: white;
-    padding: 12px;
+/* Encabezados de la tabla */
+table thead tr {
+    background-color: #006847; /* Verde de la bandera */
+    border-bottom: 4px solid #FFCD00; /* Amarillo de la bandera */
 }
 
-/* Celdas */
-td {
-    padding: 12px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
+table th {
+    padding: 14px 18px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: left;
 }
 
-/* Hover */
-tr:hover {
-    background: #eef5ff;
+/* Celdas de datos */
+table td {
+    padding: 14px 18px;
+    color: #444444;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #eeeeee;
 }
 
-/* Botón */
-button {
-    padding: 10px 20px;
+/* Botón de Volver al Menú */
+button[type="submit"] {
+    width: 100%;
+    max-width: 320px;
+    padding: 12px 25px;
+    background-color: #555555; /* Color gris oscuro neutro */
+    color: #ffffff;
     border: none;
-    border-radius: 8px;
-    background: #6c757d;
-    color: white;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+    margin-top: 5px;
 }
 
-button:hover {
-    background: #495057;
+button[type="submit"]:hover {
+    background-color: #333333;
 }

@@ -1,7 +1,6 @@
 package com.example.alcaldia.proyecto.AdminTime.Controladores;
 
 import com.example.alcaldia.proyecto.AdminTime.CreateExcel.ExcelTable;
-import com.example.alcaldia.proyecto.AdminTime.clases.Asistencia;
 import com.example.alcaldia.proyecto.AdminTime.clases.Usuarios;
 import com.example.alcaldia.proyecto.AdminTime.repositorios.RepositoryAsistencia.InterfaceAsis;
 import com.example.alcaldia.proyecto.AdminTime.services.ServiceRol.ServiceRol;
@@ -20,8 +19,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -67,35 +64,38 @@ public class MenuManager {
     @GetMapping("/reporte")
     public String reporte(Model model){
 
-        model.addAttribute("listAsis", asis.findAll());
-        model.addAttribute("listUser", user.findAll());
+        List<Map<String,Object>> lis = asis.consultaTodo();
+        System.out.println("Lista" + lis);
+        model.addAttribute("Newlis",lis);
         return "ReporteAsis";
     }
     @GetMapping("/buscar")
-    public String BuscaReporte(Model model,@RequestParam LocalDate fecha, @RequestParam int idUser){
+    public String BuscaReporte(Model model,@RequestParam String fecha, @RequestParam int idUser){
         System.out.println(fecha);
         System.out.println(idUser);
 
-        List<Asistencia> listA = asis.findAll();
-        List<Asistencia> nueva= new ArrayList<>();
-        model.addAttribute("lisUser", user.findAll());
+//        List<Asistencia> listA = asis.findAll();
+//        List<Asistencia> nueva= new ArrayList<>();
+//        model.addAttribute("lisUser", user.findAll());
+        model.addAttribute("Lisfech", asis.consultaPorfechaId(idUser,fecha));
         model.addAttribute("idUsuario", idUser);
-
-        for (Asistencia a : listA){
-
-            if(fecha.equals(a.getFecha_hora().toLocalDate())
-                    && idUser == a.getUser()){
-                nueva.add(a);
-            }
-        }
-        model.addAttribute("nuevaList", nueva);
+        model.addAttribute("Fecha", fecha);
+//
+//        for (Asistencia a : listA){
+//
+//            if(fecha.equals(a.getFecha_hora().toLocalDate())
+//                    && idUser == a.getUser()){
+//                nueva.add(a);
+//            }
+//        }
+//        model.addAttribute("nuevaList", nueva);
 
         return "ReporteAsis";
     }
-    @GetMapping("/ExportExcel/{id}")
-    public ResponseEntity<byte[]> crearExcel(@PathVariable int  id) throws IOException {
+    @GetMapping("/ExportExcel/{id}/{fecha}")
+    public ResponseEntity<byte[]> crearExcel(@PathVariable int  id, @PathVariable String fecha) throws IOException {
 
-        List<Map<String,Object>> list = asis.ExportExcel(id);
+        List<Map<String,Object>> list = asis.ExportExcel(id,fecha);
         ByteArrayInputStream archivo = ExcelTable.genererExcel(list);
 
         HttpHeaders http = new HttpHeaders();

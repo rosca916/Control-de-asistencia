@@ -1,68 +1,88 @@
-body {
+/* Configuración general */
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #11998e, #38ef7d);
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
 }
 
-/* Título */
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative; /* Permite posicionar el escudo */
+    padding: 20px;
+}
+
+/* Escudo fijado en la esquina superior izquierda */
+#escudo {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    height: 150px; /* Tamaño institucional */
+    width: auto;
+}
+
+/* Título de Menú Operador */
 h1 {
-    color: white;
+    text-align: center;
+    color: #006847; /* Verde de la bandera */
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-top: 100px; /* Espacio para no chocar con el escudo */
     margin-bottom: 25px;
-    font-size: 36px;
-    letter-spacing: 1px;
 }
 
-/* Contenedor */
+/* Contenedor que simula la caja blanca */
 .contenedor {
-    background: white;
-    padding: 35px;
-    border-radius: 15px;
-    box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+    background-color: #ffffff;
+    padding: 35px 30px;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 400px; /* Tamaño compacto */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid #FFCD00; /* Amarillo de la bandera */
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 15px; /* separación automática */
+    gap: 15px; /* Espaciado automático entre formularios */
 }
 
-/* Botones */
+/* Formularios dentro del contenedor */
+.contenedor form {
+    width: 100%;
+}
+
+/* Botones de navegación */
 button {
-    width: 240px;
-    padding: 12px;
+    width: 100%;
+    padding: 13px;
+    background-color: #006847; /* Verde institucional */
+    color: #ffffff;
     border: none;
-    border-radius: 10px;
-    font-size: 15px;
+    border-radius: 4px;
+    font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
-    transition: all 0.3s ease;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, transform 0.1s ease;
 }
 
-/* Botón listar */
-.contenedor form:nth-child(1) button {
-    background: #4facfe;
-    color: white;
-}
-
-/* Botón reporte */
-.contenedor form:nth-child(2) button {
-    background: #00c9a7;
-    color: white;
-}
-
-/* Botón cerrar sesión */
-.contenedor form:nth-child(3) button {
-    background: #ff6b6b;
-    color: white;
-}
-
-/* Hover elegante */
 button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
-    opacity: 0.95;
+    background-color: #004d34; /* Verde más oscuro al pasar el mouse */
+}
+
+button:active {
+    transform: scale(0.98); /* Pequeño efecto visual de clic */
+}
+
+/* Estilo específico para el botón de Cerrar Sesión */
+form[action*="login"] button {
+    background-color: #555555; /* Gris oscuro neutro */
+    margin-top: 5px;
+}
+
+form[action*="login"] button:hover {
+    background-color: #333333;
 }
