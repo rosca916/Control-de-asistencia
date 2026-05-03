@@ -1,8 +1,10 @@
 package com.example.alcaldia.proyecto.AdminTime.Controladores;
 
 import com.example.alcaldia.proyecto.AdminTime.CreateExcel.ExcelTable;
+import com.example.alcaldia.proyecto.AdminTime.clases.Guardarhorario;
 import com.example.alcaldia.proyecto.AdminTime.clases.Usuarios;
 import com.example.alcaldia.proyecto.AdminTime.repositorios.RepositoryAsistencia.InterfaceAsis;
+import com.example.alcaldia.proyecto.AdminTime.repositorios.guardarHorario.GuardarHorarios;
 import com.example.alcaldia.proyecto.AdminTime.services.ServiceRol.ServiceRol;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioDepar.ServiceDepar;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioUsuario.ServiceUsuario;
@@ -14,6 +16,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -31,6 +34,7 @@ public class MenuManager {
     private final ServiceRol r;
     private final InterfaceAsis asis;
     private final ListableBeanFactory listableBeanFactory;
+    private final GuardarHorarios horarios;
 
     @GetMapping("/ListUser")
     public String ListarEmpleadosOpe(Model model) {
@@ -73,23 +77,9 @@ public class MenuManager {
     public String BuscaReporte(Model model,@RequestParam String fecha, @RequestParam int idUser){
         System.out.println(fecha);
         System.out.println(idUser);
-
-//        List<Asistencia> listA = asis.findAll();
-//        List<Asistencia> nueva= new ArrayList<>();
-//        model.addAttribute("lisUser", user.findAll());
         model.addAttribute("Lisfech", asis.consultaPorfechaId(idUser,fecha));
         model.addAttribute("idUsuario", idUser);
         model.addAttribute("Fecha", fecha);
-//
-//        for (Asistencia a : listA){
-//
-//            if(fecha.equals(a.getFecha_hora().toLocalDate())
-//                    && idUser == a.getUser()){
-//                nueva.add(a);
-//            }
-//        }
-//        model.addAttribute("nuevaList", nueva);
-
         return "ReporteAsis";
     }
     @GetMapping("/ExportExcel/{id}/{fecha}")
@@ -105,6 +95,20 @@ public class MenuManager {
         return ResponseEntity.ok().headers(http).contentType(MediaType.
                 parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")).
                 body(archivo.readAllBytes());
+        }
+
+        @GetMapping("/establecerHorario")
+        public String establecerHorario(Model model){
+
+        model.addAttribute("horario", new Guardarhorario());
+        return "Horarios";
+        }
+        @GetMapping("/guardarhorario")
+        public String guardarHorario(@ModelAttribute Guardarhorario horario){
+
+            horarios.save(horario);
+
+            return"redirect:/login/MenuManager";
         }
 
 

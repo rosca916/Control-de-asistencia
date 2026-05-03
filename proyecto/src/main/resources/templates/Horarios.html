@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Establecer horario</title>
+</head>
+<body>
+
+<form th:action="@{/guardarhorario}" th:object="${horario}" method="get">
+
+    <label for="id">Ingresa horario de entrada
+        <input  id="id" type="time" name="horaInicio" placeholder="Ingresa una hora...">
+    </label>
+    <label for="idre">Ingresa horario de receso
+        <input  id="idre" type="time" name="horaReceso" placeholder="Ingresa una hora...">
+    </label>
+    <label for="idregre">Ingresa horario de entrada
+        <input  id="idregre" type="time" name="horaRegreso" placeholder="Ingresa una hora...">
+    </label>
+    <label for="idsa">Ingresa horario de entrada
+        <input  id="idsa" type="time" name="horaSalida" placeholder="Ingresa una hora...">
+    </label>
+
+    <button type="submit">Guardar</button>
+
+</form>
+</body>
+</html>
