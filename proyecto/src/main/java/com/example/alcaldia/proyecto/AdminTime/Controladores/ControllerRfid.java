@@ -53,7 +53,9 @@ public class ControllerRfid {
         }
         for(Usuarios U : listUs){
 
-            if(!uid.isEmpty() && U.getRfid().equals(uid)) {
+            System.out.println("asistencia" + U.getRfid());
+            System.out.println("asistencia2" + uid);
+            if(!uid.isEmpty() && uid.equals(U.getRfid())) {
                 System.out.println("Tomo asistencia");
 
                 if(time.isBefore(horaEntrada)){
@@ -82,7 +84,7 @@ public class ControllerRfid {
                 envi.EnvioEmail(asis);
                 return;
             }
-            return;
+            
         }
     }
 }
