@@ -18,6 +18,7 @@
             <th>Departamento</th>
             <th>Rol</th>
             <th>Fecha y hora</th>
+            <th>Estado</th>
         </tr>
 
         <tr th:each="as : ${Newlis}">
@@ -27,6 +28,7 @@
             <td th:text="${as.nombreDepar}"></td>
             <td th:text="${as.nombreRol}"></td>
             <td th:text="${as.fecha_hora}"></td>
+            <td th:text="${as.estado}"></td>
         </tr>
     </table>
 

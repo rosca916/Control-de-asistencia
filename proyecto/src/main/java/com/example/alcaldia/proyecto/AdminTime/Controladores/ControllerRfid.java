@@ -1,5 +1,6 @@
 package com.example.alcaldia.proyecto.AdminTime.Controladores;
 
+import com.example.alcaldia.proyecto.AdminTime.Email.EnvioIngreso;
 import com.example.alcaldia.proyecto.AdminTime.clases.Asistencia;
 import com.example.alcaldia.proyecto.AdminTime.clases.Guardarhorario;
 import com.example.alcaldia.proyecto.AdminTime.clases.Usuarios;
@@ -24,10 +25,13 @@ public class ControllerRfid {
     @Autowired
     GuardarHorarios horarios;
 
+    @Autowired
+    EnvioIngreso envi;
+
     String estado = "";
 
 
-    public void guardarAsistencia(String uid){
+    public void guardarAsistencia(String uid) throws Exception {
 
         Optional<Guardarhorario> hora = horarios.findId(1);
         Guardarhorario ho = hora.get();
@@ -75,6 +79,7 @@ public class ControllerRfid {
 
                 Asistencia asis = new Asistencia(fechaHora, U.getIdUsuario(),estado);
                 a.save(asis);
+                envi.EnvioEmail(asis);
                 return;
             }
             return;

@@ -75,7 +75,7 @@ public  class MenuAdminController {
 
         if(!user.getNombreCompleto().isEmpty()) {
            users.save(user);
-//           server.EnvioEmail(user);
+           server.EnvioEmail(user);
            return "redirect:/login/MenuAdmin";
        }
        else {

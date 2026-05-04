@@ -1,7 +1,6 @@
 package com.example.alcaldia.proyecto.AdminTime.Email;
 
 
-import com.example.alcaldia.proyecto.AdminTime.GenereteQR.GeneradorQr;
 import com.example.alcaldia.proyecto.AdminTime.clases.Usuarios;
 import jakarta.mail.*;
 import jakarta.mail.internet.InternetAddress;
@@ -9,7 +8,6 @@ import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 
-import java.nio.file.Path;
 import java.util.Properties;
 
 
@@ -37,27 +35,23 @@ public class ServiceEmail {
                 return new PasswordAuthentication(myEmail, password);
             }
         });
-        GeneradorQr qr = new GeneradorQr();
-        Path path = qr.generadorQr(us);
-
         try {
             Message message = new MimeMessage(session);
             message.setFrom(new InternetAddress(myEmail));
             message.setRecipients(Message.RecipientType.TO,
                     InternetAddress.parse(us.getCorreoElectronico()));
-            message.setSubject("Tu Código QR de Acceso");
+            message.setSubject("Alcaldia municipal de La Union Valle del Cauca");
 
             Multipart mul = new MimeMultipart();
 
             MimeBodyPart text = new MimeBodyPart();
-            text.setText("Hola Señor/Señora "+ us.getNombreCompleto() + " se te envio tu QR con el que te " +
-                    "reportaras tu asistenica, Gracias!!!");
+            text.setText("Hola Señor/Señora "+ us.getNombreCompleto() + " Su usuario a sido creo para llevar el control"
+            + " de la asistencia muchas gracias.\n"+ "Cada vez que pases a hacer tu registro se te enviara una notificacion "
+            + "de comprovacion a la hora que ingresaste. Gracias por tu atencion.");
 
-            MimeBodyPart file = new MimeBodyPart();
-            file.attachFile(path.toFile());
 
             mul.addBodyPart(text);
-            mul.addBodyPart(file);
+
 
             message.setContent(mul);
 
