@@ -92,7 +92,9 @@ public class RepositoryUsuariompl implements RepositoriosUsuario {
     @Override
     public void deleteById(int idUser) {
     String sql = "DELETE FROM usuarios where idUsuario = ? ";
+    String sql2 = "DELETE FROM control_entrada where id_usuario = ?";
 
+    jdbc.update(sql2,idUser);
     jdbc.update(sql,idUser);
 
     }

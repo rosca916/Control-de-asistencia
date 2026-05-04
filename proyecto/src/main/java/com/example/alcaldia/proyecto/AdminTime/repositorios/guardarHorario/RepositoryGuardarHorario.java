@@ -27,26 +27,7 @@ public class RepositoryGuardarHorario implements GuardarHorarios {
     @Override
     public Guardarhorario save(Guardarhorario horario) {
 
-        if(horario.getIdHorario() == 0){
-
-            String sql = "INSERT INTO guardarhorario (horaInicio, horaReceso,horaRegreso,horasalida) VALUES(?,?,?,?)";
-
-            jdbc.update( connection ->{
-
-
-                PreparedStatement po = connection.prepareStatement(sql);
-
-                po.setString(1, horario.getHoraInicio());
-                po.setString(2, horario.getHoraReceso());
-                po.setString(3, horario.getHoraRegreso());
-                po.setString(4,horario.getHoraSalida());
-
-                return po;
-            });
-        }
-        else{
-
-            String sql ="UPDATE guardarhorario SET horaInicio = ?, horarioReceso = ?, horarioRegreso = ?, horarioSalida = ?";
+        String sql ="UPDATE guardarhorario SET horaInicio = ?, horaReceso = ?, horaRegreso = ?, horaSalida = ? where idFecha = ? ";
 
             jdbc.update(connection->{
 
@@ -56,12 +37,11 @@ public class RepositoryGuardarHorario implements GuardarHorarios {
                 ps.setString(2, horario.getHoraReceso());
                 ps.setString(3, horario.getHoraRegreso());
                 ps.setString(4,horario.getHoraSalida());
+                ps.setInt(5,1);
 
                 return ps;
 
             });
-        }
-
         return null;
     }
 

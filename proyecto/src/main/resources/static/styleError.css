@@ -22,7 +22,7 @@ body {
     position: absolute;
     top: 20px;
     left: 25px;
-    height: 75px; /* Tamaño consistente de la alcaldía */
+    height: 150px; /* Tamaño consistente de la alcaldía */
     width: auto;
 }
 

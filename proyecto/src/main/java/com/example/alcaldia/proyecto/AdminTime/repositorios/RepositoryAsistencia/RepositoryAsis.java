@@ -26,19 +26,21 @@ public class RepositoryAsis implements InterfaceAsis{
 
         as.setFecha_hora(asis.getTimestamp("fecha_hora").toLocalDateTime());
         as.setUser(asis.getInt("id_usuario"));
+        as.setEstado(asis.getString("estado"));
         return as;
     };
 
     @Override
     public Asistencia save(Asistencia asis) {
 
-        String sql = " INSERT INTO control_entrada (fecha_hora, id_usuario) values(?,?)";
+        String sql = " INSERT INTO control_entrada (fecha_hora, id_usuario,estado) values(?,?,?)";
 
         jdbc.update(connection->{
 
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.setTimestamp(1,Timestamp.valueOf(asis.getFecha_hora()));
             ps.setInt(2,asis.getUser());
+            ps.setString(3,asis.getEstado());
 
             return ps;
         });

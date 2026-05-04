@@ -24,6 +24,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Controller
 @RequiredArgsConstructor
@@ -100,12 +101,21 @@ public class MenuManager {
         @GetMapping("/establecerHorario")
         public String establecerHorario(Model model){
 
-        model.addAttribute("horario", new Guardarhorario());
+            Optional<Guardarhorario> lis = horarios.findId(1);
+
+            if(lis.isPresent()){
+                model.addAttribute("horario", lis.get());
+            }
+            else{
+                model.addAttribute("horario", new Guardarhorario());
+            }
+
         return "Horarios";
         }
         @GetMapping("/guardarhorario")
         public String guardarHorario(@ModelAttribute Guardarhorario horario){
 
+            System.out.println(horario.getHoraInicio());
             horarios.save(horario);
 
             return"redirect:/login/MenuManager";

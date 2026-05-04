@@ -3,23 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/stylehorarios.css}">
     <title>Establecer horario</title>
 </head>
 <body>
-
+<img id="escudo" th:src="@{/Escudo_LaUnionValle.gif}">
 <form th:action="@{/guardarhorario}" th:object="${horario}" method="get">
 
     <label for="id">Ingresa horario de entrada
-        <input  id="id" type="time" name="horaInicio" placeholder="Ingresa una hora...">
+        <input  id="id" type="time" th:value="${horario.horaInicio}" th:field="*{horaInicio}" placeholder="Ingresa una hora...">
     </label>
     <label for="idre">Ingresa horario de receso
-        <input  id="idre" type="time" name="horaReceso" placeholder="Ingresa una hora...">
+        <input  id="idre" type="time" th:value="${horario.horaReceso}" th:field="*{horaReceso}" placeholder="Ingresa una hora...">
     </label>
     <label for="idregre">Ingresa horario de entrada
-        <input  id="idregre" type="time" name="horaRegreso" placeholder="Ingresa una hora...">
+        <input  id="idregre" type="time" th:value="${horario.horaRegreso}" th:field="*{horaRegreso}" placeholder="Ingresa una hora...">
     </label>
     <label for="idsa">Ingresa horario de entrada
-        <input  id="idsa" type="time" name="horaSalida" placeholder="Ingresa una hora...">
+        <input  id="idsa" type="time" th:value="${horario.horaSalida}" th:field="*{horaSalida}" placeholder="Ingresa una hora...">
     </label>
 
     <button type="submit">Guardar</button>

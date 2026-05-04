@@ -1,0 +1,110 @@
+/* Configuración general */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Base para el posicionamiento del escudo */
+    padding: 20px;
+}
+
+/* Escudo institucional fijado arriba a la izquierda */
+#escudo {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    height: 150px; /* Tamaño consistente de la alcaldía */
+    width: auto;
+}
+
+/* Formulario principal (Tarjeta blanca institucional) */
+form {
+    background-color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 420px; /* Tamaño compacto y elegante */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid #FFCD00; /* Amarillo de la bandera */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 90px; /* Evita que choque con el escudo */
+}
+
+/* Título simulado para darle contexto a la caja */
+form::before {
+    content: "Configurar Horarios";
+    display: block;
+    color: #006847; /* Verde de la bandera */
+    font-size: 1.7rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Contenedores de etiquetas e inputs */
+label {
+    width: 90%;
+    color: #333333;
+    font-size: 0.88rem;
+    font-weight: bold;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+/* Estilos para los selectores de tiempo (Inputs de tipo time) */
+input[type="time"] {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background-color: #fafafa;
+    color: #444444;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+/* Efecto foco en los inputs */
+input[type="time"]:focus {
+    border-color: #006847; /* Borde verde institucional */
+    background-color: #ffffff;
+    box-shadow: 0 0 5px rgba(0, 104, 71, 0.15);
+}
+
+/* Botón de guardar horario */
+button[type="submit"] {
+    width: 90%;
+    padding: 13px;
+    background-color: #006847; /* Verde de la bandera */
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background-color: #004d34; /* Verde más oscuro */
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98);
+}

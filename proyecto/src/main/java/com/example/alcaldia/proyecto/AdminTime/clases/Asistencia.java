@@ -14,7 +14,7 @@ public class Asistencia {
 
 
     private LocalDateTime fecha_hora;
-
     private int user;
+    private String estado;
 
 }
