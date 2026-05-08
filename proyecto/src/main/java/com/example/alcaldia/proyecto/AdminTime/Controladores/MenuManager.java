@@ -48,11 +48,11 @@ public class MenuManager {
 
     @GetMapping("/listDepar")
     public String ListDepar(Model model,@RequestParam int depart){
-        System.out.println(depart);
-        model.addAttribute("iden", depart);
-        model.addAttribute("depar",depar.findAll());
-        model.addAttribute("us", user.findAll());
 
+//        model.addAttribute("iden", depart);
+//        model.addAttribute("depar",depar.findAll());
+//        model.addAttribute("us", user.findAll());
+        model.addAttribute("list",depar.list(depart));
         return "listDepar";
 
     }
@@ -120,6 +120,7 @@ public class MenuManager {
 
             return"redirect:/login/MenuManager";
         }
+
 
 
 }

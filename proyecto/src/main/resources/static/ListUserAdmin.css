@@ -23,11 +23,12 @@ body {
     left: 25px;
     height: 150px; /* Tamaño institucional consistente */
     width: auto;
+    z-index: 10;
 }
 
 /* Título principal */
 h1 {
-    color: #006847; /* Verde de la bandera de La Unión */
+    color: white; /* Verde de la bandera de La Unión */
     font-size: 2.2rem;
     font-weight: bold;
     text-align: center;
@@ -162,4 +163,26 @@ form[action*="MenuAdmin"] button {
 
 form[action*="MenuAdmin"] button:hover {
     background-color: #333333;
+}
+/* Estilo para la imagen de fondo específica */
+#fondo {
+    position: fixed; /* Se queda fija al desplazar la página */
+    top: 0;
+    left: 0;
+    width: 100vw;    /* Ocupa el 100% del ancho de la ventana */
+    height: 100vh;   /* Ocupa el 100% del alto de la ventana */
+    object-fit: cover; /* Ajusta la imagen sin deformarla (la recorta si es necesario) */
+    z-index: -1;     /* La manda al fondo de todos los elementos */
+    filter: brightness(0.6); /* Opcional: oscurece un poco la foto para que el login resalte */
+}
+
+/* Asegúrate de que el body no tenga márgenes que muevan la imagen */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }

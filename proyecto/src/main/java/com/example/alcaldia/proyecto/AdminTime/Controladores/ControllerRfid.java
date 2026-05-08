@@ -28,10 +28,12 @@ public class ControllerRfid {
     @Autowired
     EnvioIngreso envi;
 
-    String estado = "";
+
 
 
     public void guardarAsistencia(String uid) throws Exception {
+
+        String estado = "";
 
         Optional<Guardarhorario> hora = horarios.findId(1);
         Guardarhorario ho = hora.get();
@@ -43,7 +45,7 @@ public class ControllerRfid {
 
         System.out.println("Entro al sistema");
         LocalDateTime fechaHora = LocalDateTime.now();
-        LocalTime time = fechaHora.toLocalTime();
+        LocalTime time = fechaHora.toLocalTime().withSecond(0).withNano(0);
 
         List<Usuarios> listUs = user.findAll();
 
@@ -53,25 +55,22 @@ public class ControllerRfid {
         }
         for(Usuarios U : listUs){
 
-            System.out.println("asistencia" + U.getRfid());
-            System.out.println("asistencia2" + uid);
             if(!uid.isEmpty() && uid.equals(U.getRfid())) {
                 System.out.println("Tomo asistencia");
 
-                if(time.isBefore(horaEntrada)){
+                if(time.isBefore(horaEntrada) || time.equals(horaEntrada)){
                     estado = "Atiempo";
                 }
-                else if(time.isAfter(horaEntrada)){
-
+                else if(time.isAfter(horaEntrada) && time.isBefore(horaReceso)){
                     estado="Tarde";
                 }
-                else if(time.isAfter(horaReceso)){
+                else if(time.isAfter(horaReceso) || time.equals(horaReceso) && time.isBefore(horaRegreso)){
                     estado = "Receso";
                 }
                 else if(time.isBefore(horaRegreso)){
                     estado = "Atiempo";
                 }
-                else if(time.isAfter(horaRegreso)){
+                else if(time.isAfter(horaRegreso) && time.isBefore(horaSalida)){
                     estado = "Tarde";
                 }
                 else if (time.equals(horaSalida) || time.isAfter(horaSalida)){
@@ -79,7 +78,11 @@ public class ControllerRfid {
                     estado= "Salida";
                 }
 
-                Asistencia asis = new Asistencia(fechaHora, U.getIdUsuario(),estado);
+
+                Asistencia asis = new Asistencia();
+                asis.setFecha_hora(fechaHora);
+                asis.setUser(U.getIdUsuario());
+                asis.setEstado(estado);
                 a.save(asis);
                 envi.EnvioEmail(asis);
                 return;

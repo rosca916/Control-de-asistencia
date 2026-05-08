@@ -32,6 +32,7 @@ public class RepositoryAsis implements InterfaceAsis{
 
     @Override
     public Asistencia save(Asistencia asis) {
+        System.out.println("asistencia " + asis.getEstado());
 
         String sql = " INSERT INTO control_entrada (fecha_hora, id_usuario,estado) values(?,?,?)";
 
@@ -40,7 +41,7 @@ public class RepositoryAsis implements InterfaceAsis{
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.setTimestamp(1,Timestamp.valueOf(asis.getFecha_hora()));
             ps.setInt(2,asis.getUser());
-            ps.setString(3,asis.getEstado());
+            ps.setString(3, asis.getEstado());
 
             return ps;
         });
@@ -72,7 +73,8 @@ public class RepositoryAsis implements InterfaceAsis{
     }
     @Override
     public List<Map<String,Object>> ExportExcel(int id, String fecha){
-        String sql = "SELECT usuarios.idUsuario, usuarios.nombreCompleto, usuarios.correoElectronico, departamentos.nombreDepar,\n" +
+        String sql = "SELECT usuarios.idUsuario, usuarios.nombreCompleto, usuarios.correoElectronico," +
+                " departamentos.nombreDepar,\n" +
                 "roles.nombreRol, control_entrada.fecha_hora, control_entrada.estado from usuarios \n" +
                 "INNER JOIN departamentos on (departamentos.idDepartamento = usuarios.idDepartamento)\n" +
                 "INNER JOIN roles on (usuarios.idRol = roles.idRol)\n" +
@@ -86,7 +88,8 @@ public class RepositoryAsis implements InterfaceAsis{
     @Override
     public List<Map<String,Object>> consultaTodo (){
         String sql = "SELECT usuarios.idUsuario, usuarios.nombreCompleto, usuarios.correoElectronico,\n" +
-                "departamentos.nombreDepar,roles.nombreRol, control_entrada.fecha_hora,control_entrada.estado from usuarios\n" +
+                "departamentos.nombreDepar,roles.nombreRol, control_entrada.fecha_hora,control_entrada.estado " +
+                "from usuarios\n" +
                 "INNER JOIN control_entrada on (control_entrada.id_usuario = usuarios.idUsuario)\n" +
                 "INNER JOIN departamentos on (departamentos.idDepartamento = usuarios.idDepartamento)\n" +
                 "INNER JOIN roles on (roles.idRol = usuarios.idRol)";
@@ -96,7 +99,8 @@ public class RepositoryAsis implements InterfaceAsis{
     @Override
     public List<Map<String,Object>> consultaPorfechaId(int id, String fecha){
         String sql = "SELECT usuarios.idUsuario, usuarios.nombreCompleto, usuarios.correoElectronico,\n" +
-                "departamentos.nombreDepar,roles.nombreRol, control_entrada.fecha_hora, control_entrada.estado  from usuarios\n" +
+                "departamentos.nombreDepar,roles.nombreRol, control_entrada.fecha_hora, control_entrada.estado " +
+                " from usuarios\n" +
                 "INNER JOIN control_entrada on (control_entrada.id_usuario = usuarios.idUsuario)\n" +
                 "INNER JOIN departamentos on (departamentos.idDepartamento = usuarios.idDepartamento)\n" +
                 "INNER JOIN roles on (roles.idRol = usuarios.idRol)\n" +

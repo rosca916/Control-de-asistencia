@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.PreparedStatement;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Repository
@@ -89,5 +90,15 @@ public class RepositorioDeparmpl implements RepositorioDepar{
         String sql = "DROP FROM departamentos WHERE idDepartamento = ?";
 
         jdbc.update(sql);
+    }
+    @Override
+    public List<Map<String,Object>> list(int id){
+
+        String sql ="SELECT usuarios.idUsuario, usuarios.nombreCompleto, usuarios.correoElectronico, departamentos.nombreDepar,roles.nombreRol from usuarios\n" +
+                "INNER JOIN departamentos on (usuarios.idDepartamento = departamentos.idDepartamento)\n" +
+                "INNER JOIN roles on (usuarios.idRol = roles.idRol)\n" +
+                "where departamentos.idDepartamento = ?";
+
+        return jdbc.queryForList(sql,id);
     }
 }

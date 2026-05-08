@@ -8,6 +8,7 @@
 </head>
 <body>
 <img th:src="@{/Escudo_LaUnionValle.gif}">
+<img id="fondo" th:src="@{/foto dondo.png}" >
     <h1 id="login">Login</h1>
     <div id="Padre">
         <div class="caja">
@@ -25,6 +26,9 @@
                 <button type="submit">Ingresar</button>
 
             </form>
+            <div th:if="${param.UsuarioNoEncontrado}" class="alert alert-danger">
+                Usuario o contraseña incorrecta. Vuelve a intentarlo...
+            </div>
         </div>
     </div>
 </body>

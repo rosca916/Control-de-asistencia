@@ -29,7 +29,7 @@ public class ConfiguracionSecurity  {
                 .passwordParameter("contrasena")
                 .loginProcessingUrl("/login")
                 .successHandler(access)
-                .failureUrl("/login"));
+                .failureUrl("/login?UsuarioNoEncontrado=true"));
 
 
         return  httpSecurity.build();

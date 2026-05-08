@@ -11,5 +11,4 @@ public interface RepositoriosUsuario {
     Optional<Usuarios> findByid(int idUsuario);
     List<Usuarios> findAll();
     void deleteById(int idUser);
-
 }

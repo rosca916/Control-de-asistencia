@@ -84,8 +84,4 @@ public  class MenuAdminController {
        }
     }
 
-    public static String rfid(String iud){
-        System.out.println(iud);
-        return "lecto";
-    }
 }

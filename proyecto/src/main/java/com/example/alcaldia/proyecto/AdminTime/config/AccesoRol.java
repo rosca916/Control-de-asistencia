@@ -32,7 +32,9 @@ public class AccesoRol implements AuthenticationSuccessHandler {
                 response.sendRedirect("/login/MenuManager");
                 return;
             }
+
         }
         response.sendRedirect("/login");
+
     }
 }

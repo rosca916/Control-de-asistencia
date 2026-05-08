@@ -3,6 +3,7 @@ package com.example.alcaldia.proyecto.AdminTime.services.ServicioDepar;
 import com.example.alcaldia.proyecto.AdminTime.clases.Departamentos;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public interface ServiceDepar {
@@ -11,4 +12,5 @@ public interface ServiceDepar {
     Optional<Departamentos> findById(int id);
     List<Departamentos> findAll();
     void deleteById(int id);
+    List<Map<String,Object>> list(int id);
 }

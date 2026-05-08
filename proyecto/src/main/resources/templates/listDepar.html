@@ -8,24 +8,23 @@
 </head>
 <body>
 <img id="escudo" th:src="@{/Escudo_LaUnionValle.gif}">
+<img id="fondo" th:src="@{/foto dondo.png}" >
 <table border="1">
     <tr>
         <th>identificador</th>
+        <th>Nombre completo</th>
+        <th>Correo electronico</th>
         <th>Departamento</th>
-        <th>NombreCompleto</th>
+        <th>Rol</th>
     </tr>
 
-    <tr th:each="d : ${depar}"  th:if="${d.getIdDepartamento() == iden}">
+    <tr th:each=" depar : ${list}">
 
-        <td th:text="${d.getIdDepartamento()}"></td>
-
-        <td th:text="${d.getNombreDepar()}"></td>
-
-        <td>
-            <div th:each="u : ${us}"
-            th:if=" ${d.getIdDepartamento() == u.getDepartamento()}"
-            th:text="${u.getNombreCompleto()}"></div>
-        </td>
+        <td th:text="${depar.idUsuario}"></td>
+        <td th:text="${depar.NombreCompleto}"></td>
+        <td th:text="${depar.CorreoElectronico}"></td>
+        <td th:text="${depar.nombreDepar}"></td>
+        <td th:text="${depar.nombrerol}"></td>
     </tr>
 </table>
 <form th:action="@{/ListUser}">

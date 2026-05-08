@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -32,4 +33,10 @@ public class ServiceDeparmpl implements ServiceDepar{
     public void deleteById(int id) {
         depart.deleteById(id);
     }
+
+    @Override
+    public List<Map<String, Object>> list(int id) {
+        return depart.list(id);
+    }
+
 }
