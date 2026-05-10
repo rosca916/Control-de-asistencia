@@ -4,31 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" th:href="@{/FiltroDepartamento.css}">
-    <title>ListDepar</title>
+    <title>Listado por Departamento</title>
 </head>
 <body>
 <img id="escudo" th:src="@{/Escudo_LaUnionValle.gif}">
-<img id="fondo" th:src="@{/foto dondo.png}" >
-<table border="1">
-    <tr>
-        <th>identificador</th>
-        <th>Nombre completo</th>
-        <th>Correo electronico</th>
-        <th>Departamento</th>
-        <th>Rol</th>
-    </tr>
+<img id="fondo" th:src="@{/foto dondo.png}">
 
-    <tr th:each=" depar : ${list}">
+<div id="Padre">
+    <div class="caja-tabla">
+        <h2>Personal por Departamento</h2>
 
-        <td th:text="${depar.idUsuario}"></td>
-        <td th:text="${depar.NombreCompleto}"></td>
-        <td th:text="${depar.CorreoElectronico}"></td>
-        <td th:text="${depar.nombreDepar}"></td>
-        <td th:text="${depar.nombrerol}"></td>
-    </tr>
-</table>
-<form th:action="@{/ListUser}">
-    <button type="submit">Volver al menu</button>
-</form>
+        <table>
+            <thead>
+            <tr>
+                <th>Identificador</th>
+                <th>Nombre completo</th>
+                <th>Correo electrónico</th>
+                <th>Departamento</th>
+                <th>Rol</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="depar : ${list}">
+                <td th:text="${depar.idUsuario}"></td>
+                <td th:text="${depar.NombreCompleto}"></td>
+                <td th:text="${depar.CorreoElectronico}"></td>
+                <td th:text="${depar.nombreDepar}"></td>
+                <td th:text="${depar.nombrerol}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <form th:action="@{/ListUser}">
+            <button type="submit" class="btn-volver">Volver al menú</button>
+        </form>
+    </div>
+</div>
 </body>
 </html>

@@ -1,4 +1,3 @@
-/* Configuración general */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,166 +6,91 @@
 }
 
 body {
-    background-color: #f8f9fa;
+    margin: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     position: relative;
-    padding: 20px;
 }
 
-/* Escudo fijado en la esquina superior izquierda */
+#fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.4);
+}
+
 #escudo {
     position: absolute;
     top: 20px;
     left: 25px;
-    height: 75px; /* Tamaño institucional consistente */
-    width: auto;
+    height: 150px;
+    z-index: 10;
 }
 
-/* Contenedor de la tarjeta blanca */
 #Padre {
+    z-index: 1;
+    width: 100%;
     display: flex;
     justify-content: center;
-    width: 100%;
-    max-width: 420px;
-    margin-top: 105px; /* Evita que el título choque con el escudo */
+    padding: 20px;
 }
 
-/* Caja blanca institucional */
 .caja {
     background-color: #ffffff;
-    padding: 35px 30px 525px 30px; /* Espacio exacto abajo para contener el formulario */
-    border-radius: 6px;
+    padding: 30px;
+    border-radius: 10px;
     width: 100%;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    border-top: 5px solid #FFCD00; /* Amarillo de la bandera */
+    max-width: 420px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    border-top: 6px solid #FFCD00;
     text-align: center;
 }
 
-/* Título principal */
 h2 {
-    color: #006847; /* Verde de la bandera */
-    font-size: 1.7rem;
-    margin-bottom: 5px;
-    font-weight: bold;
+    color: #006847;
+    margin-bottom: 20px;
 }
 
-.subtitulo {
-    color: #666666;
-    font-size: 0.85rem;
-    margin-bottom: 25px;
-}
-
-/* Formulario principal de creación posicionado dentro de la caja */
-form[action*="crearUsuario"] {
-    position: absolute;
-    top: 210px; /* Lo sitúa exactamente debajo del subtítulo */
-    width: 100%;
-    max-width: 360px; /* Hace que los campos queden más compactos */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* Contenedor de cada campo */
 .campo {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
-
-/* Ocultar los saltos de línea innecesarios para un diseño más limpio */
-form br {
-    display: none;
-}
-
-/* Estilos de las etiquetas */
-label {
-    width: 90%; /* Ancho controlado de la línea de texto */
-    color: #333333;
-    font-size: 0.88rem;
-    font-weight: bold;
+    margin-bottom: 15px;
     text-align: left;
-    display: flex;
-    flex-direction: column;
 }
 
-/* Inputs y selectores más pequeños y elegantes */
-input[type="text"],
-input[type="email"],
-select {
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+input, select {
     width: 100%;
     padding: 10px;
     margin-top: 5px;
-    margin-bottom: 14px;
-    border: 1px solid #cccccc;
+    border: 1px solid #ccc;
     border-radius: 4px;
-    font-size: 0.9rem;
-    background-color: #fafafa;
-    outline: none;
-    transition: all 0.2s ease;
 }
 
-/* Efecto foco en los campos */
-input:focus, select:focus {
-    border-color: #006847; /* Borde verde institucional */
-    background-color: #ffffff;
-    box-shadow: 0 0 5px rgba(0, 104, 71, 0.15);
-}
-
-/* Estilo para el campo RFID de solo lectura */
-input[readonly] {
-    background-color: #e9ecef !important;
-    cursor: not-allowed;
-    border-color: #d1d1d1;
-    color: #495057;
-}
-
-/* Botón de Guardar centrado */
-button[type="submit"] {
-    width: 90%;
-    padding: 12px;
-    background-color: #006847; /* Verde de la bandera */
-    color: #ffffff;
-    border: none;
-    border-radius: 4px;
-    font-size: 0.95rem;
-    font-weight: bold;
-    cursor: pointer;
-    text-transform: uppercase;
-    transition: background-color 0.3s ease;
-    margin-top: 5px;
-}
-
-button[type="submit"]:hover {
-    background-color: #004d34; /* Verde más oscuro */
-}
-
-/* Formulario secundario (Volver al menú) */
-form[action*="MenuAdmin"] {
+button {
     width: 100%;
-    max-width: 360px;
-    display: flex;
-    justify-content: center;
-    margin-top: 15px; /* Espacio de separación con la caja blanca */
-}
-
-form[action*="MenuAdmin"] button {
-    width: 90%;
-    padding: 11px;
-    background-color: #555555; /* Gris oscuro neutro para la acción de volver */
-    color: #ffffff;
+    padding: 12px;
+    background-color: #006847;
+    color: white;
     border: none;
     border-radius: 4px;
-    font-size: 0.95rem;
     font-weight: bold;
     cursor: pointer;
     text-transform: uppercase;
-    transition: background-color 0.3s ease;
 }
 
-form[action*="MenuAdmin"] button:hover {
-    background-color: #333333;
+.btn-volver {
+    background-color: #666 !important;
+    margin-top: 10px;
 }

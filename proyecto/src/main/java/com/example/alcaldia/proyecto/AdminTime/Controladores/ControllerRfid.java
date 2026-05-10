@@ -64,7 +64,7 @@ public class ControllerRfid {
                 else if(time.isAfter(horaEntrada) && time.isBefore(horaReceso)){
                     estado="Tarde";
                 }
-                else if(time.isAfter(horaReceso) || time.equals(horaReceso) && time.isBefore(horaRegreso)){
+                else if(time.equals(horaReceso) || time.isAfter(horaReceso) && time.isBefore(horaRegreso)){
                     estado = "Receso";
                 }
                 else if(time.isBefore(horaRegreso)){
