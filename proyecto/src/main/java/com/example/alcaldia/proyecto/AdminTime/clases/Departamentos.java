@@ -13,7 +13,7 @@ public class Departamentos {
 
     private int idDepartamento;
     private String nombreDepar;
-    private Usuarios user;
-
+    private int user;
+    private int rol;
 
 }

@@ -1,4 +1,4 @@
-/* Configuración general */
+/* --- CONFIGURACIÓN GENERAL --- */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,208 +7,154 @@
 }
 
 body {
-    background-color: #f8f9fa;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative; /* Permite posicionar el escudo respecto a la pantalla */
-    padding: 30px 20px;
-}
-
-/* Escudo institucional arriba a la izquierda */
-#escudo {
-    position: absolute;
-    top: 20px;
-    left: 25px;
-    height: 150px; /* Tamaño consistente */
-    width: auto;
-}
-
-/* Contenedores principales (bloques th:if) */
-div[th\:if] {
-    width: 100%;
-    max-width: 950px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 100px; /* Margen para no chocar con el escudo */
-}
-
-/* Estilo para las Tablas */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    border-radius: 6px;
-    overflow: hidden;
-    border: none; /* Moderniza quitando el border="1" visualmente */
-    margin-bottom: 25px;
-}
-
-/* Encabezados de la tabla */
-table tr:first-child {
-    background-color: #006847; /* Verde de la bandera */
-    border-bottom: 4px solid #FFCD00; /* Amarillo de la bandera */
-}
-
-table th {
-    padding: 14px 16px;
-    color: #ffffff;
-    font-size: 0.95rem;
-    font-weight: bold;
-    text-align: left;
-}
-
-/* Celdas de datos */
-table td {
-    padding: 12px 16px;
-    color: #444444;
-    font-size: 0.9rem;
-    border-bottom: 1px solid #eeeeee;
-}
-
-/* Filas de datos con efecto hover */
-table tr:not(:first-child):hover {
-    background-color: #f1f8f5; /* Sutil tono verde al pasar el mouse */
-}
-
-/* Formularios de Búsqueda y Acciones */
-form {
-    width: 100%;
-    background-color: #ffffff;
-    padding: 20px 30px;
-    border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    border-left: 5px solid #FFCD00; /* Detalle amarillo de la bandera */
-    margin-bottom: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-/* Formularios secundarios de retorno o descarga (Sin fondo de caja blanca) */
-form[action*="MenuManager"],
-form[action*="reporte"],
-form[action*="ExportExcel"] {
-    background: none;
-    box-shadow: none;
-    border: none;
-    padding: 0;
-    justify-content: center;
-    margin-top: 5px;
-}
-
-/* Para cuando los botones de volver y generar reporte están juntos */
-div[th\:if="${Lisfech != null}"] form {
-    display: inline-flex;
-    width: auto;
-    margin: 5px 10px;
-}
-
-/* Etiquetas del formulario */
-label {
-    color: #333333;
-    font-size: 0.92rem;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex: 1;
-}
-
-/* Inputs de búsqueda (Fecha y Número) */
-input[type="date"],
-input[type="number"] {
-    flex: 1;
-    min-width: 160px;
-    padding: 10px;
-    border: 1px solid #cccccc;
-    border-radius: 4px;
-    font-size: 0.9rem;
-    background-color: #fafafa;
-    outline: none;
-    transition: all 0.2s ease;
-}
-
-input:focus {
-    border-color: #006847;
-    background-color: #ffffff;
-}
-
-/* Botones */
-button {
-    padding: 11px 25px;
-    background-color: #006847; /* Verde de la bandera */
-    color: #ffffff;
-    border: none;
-    border-radius: 4px;
-    font-size: 0.95rem;
-    font-weight: bold;
-    cursor: pointer;
-    text-transform: uppercase;
-    transition: background-color 0.3s ease;
-    white-space: nowrap;
-}
-
-button:hover {
-    background-color: #004d34; /* Verde más oscuro */
-}
-
-/* Botón específico de Volver al menú o Volver atrás */
-form[action*="MenuManager"] button,
-form[action*="reporte"] button {
-    background-color: #555555; /* Color neutral */
-    max-width: 320px;
-    width: 100%;
-}
-
-form[action*="MenuManager"] button:hover,
-form[action*="reporte"] button:hover {
-    background-color: #333333;
-}
-
-/* Botón de Generar Reporte en Excel */
-form[action*="ExportExcel"] button {
-    background-color: #1f7244; /* Verde excel institucional */
-    max-width: 320px;
-    width: 100%;
-}
-
-form[action*="ExportExcel"] button:hover {
-    background-color: #154c2d;
-}
-/* Estilo para la imagen de fondo específica */
-#fondo {
-    position: fixed; /* Se queda fija al desplazar la página */
-    top: 0;
-    left: 0;
-    width: 100vw;    /* Ocupa el 100% del ancho de la ventana */
-    height: 100vh;   /* Ocupa el 100% del alto de la ventana */
-    object-fit: cover; /* Ajusta la imagen sin deformarla (la recorta si es necesario) */
-    z-index: -1;     /* La manda al fondo de todos los elementos */
-    filter: brightness(0.6); /* Opcional: oscurece un poco la foto para que el login resalte */
-}
-
-/* Asegúrate de que el body no tenga márgenes que muevan la imagen */
-body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    position: relative;
+    padding: 20px;
 }
 
-/* Estilo para el escudo para que resalte sobre la foto */
+/* --- ELEMENTOS DE FONDO --- */
+#fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.5);
+}
+
 #escudo {
     position: absolute;
     top: 20px;
     left: 25px;
-    height: 150px;
+    height: 100px;
     width: auto;
-    z-index: 10; /* Asegura que esté por encima de la foto de fondo */
+    z-index: 10;
+}
+
+/* --- FORMULARIO DE BÚSQUEDA (EL QUE NECESITAS MÁS ABAJO) --- */
+form[th\:action*="/buscar"],
+form[action*="/buscar"] {
+    width: 100%;
+    max-width: 950px;
+    background-color: #ffffff;
+    padding: 25px 35px;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border-left: 6px solid #FFCD00;
+
+    /* AJUSTE DE POSICIÓN: Aquí controlas qué tan abajo aparece */
+    margin-top: 150px;
+    margin-bottom: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    z-index: 1;
+}
+
+/* --- TABLAS Y CONTENEDORES --- */
+div[th\:if] {
+    width: 100%;
+    max-width: 950px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+table tr:first-child {
+    background-color: #006847;
+    border-bottom: 4px solid #FFCD00;
+}
+
+table th {
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+table td {
+    padding: 12px 16px;
+    color: #333;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eee;
+}
+
+/* --- INPUTS --- */
+label {
+    color: #333;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+input[type="date"],
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #006847;
+}
+
+/* --- BOTONES --- */
+button {
+    padding: 12px 25px;
+    background-color: #006847;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #004d34;
+    transform: translateY(-2px);
+}
+
+/* Botones secundarios (Volver/Exportar) */
+form:not([action*="/buscar"]) {
+    background: none;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+form[action*="MenuManager"] button,
+form[action*="reporte"] button {
+    background-color: #666;
+}
+
+form[action*="ExportExcel"] button {
+    background-color: #1f7244;
 }

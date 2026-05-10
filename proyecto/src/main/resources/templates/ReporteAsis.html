@@ -10,6 +10,16 @@
 <body>
 <img id="escudo" th:src="@{/Escudo_LaUnionValle.gif}">
 <img id="fondo" th:src="@{/foto dondo.png}" >
+
+<form th:action="@{/buscar}" method="get">
+    <label for="busca">Ingresa una fecha de busqueda
+        <input id="busca" name="fecha" type="date" placeholder="Busca una fecha..">
+    </label>
+    <label for="id">
+        <input id="id" name="idUser" type="number" placeholder="Ingresa el numero de empleado que busca">
+    </label>
+    <button type="submit">Buscar</button>
+</form>
 <div th:if="${Lisfech == null}">
     <table border="1">
         <tr>
@@ -33,15 +43,7 @@
         </tr>
     </table>
 
-    <form th:action="@{/buscar}" method="get">
-        <label for="busca">Ingresa una fecha de busqueda
-            <input id="busca" name="fecha" type="date" placeholder="Busca una fecha..">
-        </label>
-        <label for="id">
-            <input id="id" name="idUser" type="number" placeholder="Ingresa el numero de empleado que busca">
-        </label>
-        <button type="submit">Buscar</button>
-    </form>
+
     <form th:action="@{/login/MenuManager}" method="get">
         <button type="submit">Volver al menu</button>
     </form>
