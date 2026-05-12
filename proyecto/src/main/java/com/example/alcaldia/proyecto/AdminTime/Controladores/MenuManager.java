@@ -1,6 +1,7 @@
 package com.example.alcaldia.proyecto.AdminTime.Controladores;
 
 import com.example.alcaldia.proyecto.AdminTime.CreateExcel.ExcelTable;
+import com.example.alcaldia.proyecto.AdminTime.CreateExcel.ReporteExcel;
 import com.example.alcaldia.proyecto.AdminTime.clases.Guardarhorario;
 import com.example.alcaldia.proyecto.AdminTime.clases.Usuarios;
 import com.example.alcaldia.proyecto.AdminTime.repositorios.RepositoryAsistencia.InterfaceAsis;
@@ -9,7 +10,6 @@ import com.example.alcaldia.proyecto.AdminTime.services.ServiceRol.ServiceRol;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioDepar.ServiceDepar;
 import com.example.alcaldia.proyecto.AdminTime.services.ServicioUsuario.ServiceUsuario;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.ListableBeanFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -34,7 +34,6 @@ public class MenuManager {
     private final ServiceDepar depar;
     private final ServiceRol r;
     private final InterfaceAsis asis;
-    private final ListableBeanFactory listableBeanFactory;
     private final GuardarHorarios horarios;
 
     @GetMapping("/ListUser")
@@ -49,9 +48,6 @@ public class MenuManager {
     @GetMapping("/listDepar")
     public String ListDepar(Model model,@RequestParam int depart){
 
-//        model.addAttribute("iden", depart);
-//        model.addAttribute("depar",depar.findAll());
-//        model.addAttribute("us", user.findAll());
         model.addAttribute("list",depar.list(depart));
         return "listDepar";
 
@@ -70,7 +66,7 @@ public class MenuManager {
     public String reporte(Model model){
 
         List<Map<String,Object>> lis = asis.consultaTodo();
-        System.out.println("Lista" + lis);
+
         model.addAttribute("Newlis",lis);
         return "ReporteAsis";
     }
@@ -119,6 +115,22 @@ public class MenuManager {
             horarios.save(horario);
 
             return"redirect:/login/MenuManager";
+        }
+
+        @GetMapping("/generarReporte")
+        public ResponseEntity<byte[]> ReportTodo (@RequestParam String mes) throws IOException {
+            System.out.println(mes+" fecha reporte mes");
+            List<Map<String,Object>> list = asis.generadorReporteTOdo(mes);
+            System.out.println("Fecha hoy: " + list);
+            ByteArrayInputStream archi = ReporteExcel.generadorDeReporte(list);
+
+            HttpHeaders http = new HttpHeaders();
+
+            http.add("Content-Disposition","attachmen; filname= Reporte.xlsx");
+
+            return ResponseEntity.ok().headers(http).contentType(MediaType.
+                            parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")).
+                    body(archi.readAllBytes());
         }
 
 

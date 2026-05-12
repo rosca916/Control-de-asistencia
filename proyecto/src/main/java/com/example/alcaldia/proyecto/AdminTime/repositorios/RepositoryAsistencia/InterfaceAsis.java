@@ -16,5 +16,6 @@ public interface InterfaceAsis {
     List<Map<String,Object>> ExportExcel (int id, String fecha);
     List<Map<String,Object>> consultaTodo ();
     List<Map<String,Object>> consultaPorfechaId (int id, String fecha);
+    List<Map<String, Object>> generadorReporteTOdo(String fecha);
 
 }

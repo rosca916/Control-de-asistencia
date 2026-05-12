@@ -61,7 +61,7 @@ public class ExcelTable {
 
             Cell celda = row.createCell(6);
             celda.setCellValue(estado);
-            if("Atiempo".equalsIgnoreCase(estado)){
+            if("A tiempo".equalsIgnoreCase(estado)){
                 celda.setCellStyle(estiloVerde);
             }
             else if("Tarde".equalsIgnoreCase(estado)){

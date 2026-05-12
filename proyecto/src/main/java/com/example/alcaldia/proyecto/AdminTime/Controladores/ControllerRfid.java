@@ -59,7 +59,7 @@ public class ControllerRfid {
                 System.out.println("Tomo asistencia");
 
                 if(time.isBefore(horaEntrada) || time.equals(horaEntrada)){
-                    estado = "Atiempo";
+                    estado = "A tiempo";
                 }
                 else if(time.isAfter(horaEntrada) && time.isBefore(horaReceso)){
                     estado="Tarde";
@@ -68,7 +68,7 @@ public class ControllerRfid {
                     estado = "Receso";
                 }
                 else if(time.isBefore(horaRegreso)){
-                    estado = "Atiempo";
+                    estado = "A tiempo";
                 }
                 else if(time.isAfter(horaRegreso) && time.isBefore(horaSalida)){
                     estado = "Tarde";

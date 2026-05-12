@@ -4,80 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" th:href="@{/styleRepo.css}">
-    <title>Generador de Reportes</title>
-
+    <title>Gestión de Reportes</title>
 </head>
 <body>
 <img id="escudo" th:src="@{/Escudo_LaUnionValle.gif}">
-<img id="fondo" th:src="@{/foto dondo.png}" >
+<img id="fondo" th:src="@{/foto dondo.png}">
 
-<form th:action="@{/buscar}" method="get">
-    <label for="busca">Ingresa una fecha de busqueda
-        <input id="busca" name="fecha" type="date" placeholder="Busca una fecha..">
-    </label>
-    <label for="id">
-        <input id="id" name="idUser" type="number" placeholder="Ingresa el numero de empleado que busca">
-    </label>
-    <button type="submit">Buscar</button>
-</form>
-<form th:action="@{/login/MenuManager}" method="get">
-    <button type="submit">Volver al menu</button>
-</form>
-<div th:if="${Lisfech == null}">
-    <table border="1">
-        <tr>
-            <th>IdUsuerio</th>
-            <th>NombreCompleto</th>
-            <th>Correo electronico</th>
-            <th>Departamento</th>
-            <th>Rol</th>
-            <th>Fecha y hora</th>
-            <th>Estado</th>
-        </tr>
+<div id="Padre">
+    <div class="caja-blanca">
+        <h2>Gestión de Reportes y Búsquedas</h2>
 
-        <tr th:each="as : ${Newlis}">
-            <td th:text="${as.idUsuario}"></td>
-            <td th:text="${as.nombreCompleto}"></td>
-            <td th:text="${as.correoElectronico}"></td>
-            <td th:text="${as.nombreDepar}"></td>
-            <td th:text="${as.nombreRol}"></td>
-            <td th:text="${as.fecha_hora}"></td>
-            <td th:text="${as.estado}"></td>
-        </tr>
-    </table>
+        <div class="grupo-formularios">
+            <form th:action="@{/buscar}" method="get" class="form-linea">
+                <div class="input-group">
+                    <label for="busca">Fecha de búsqueda</label>
+                    <input id="busca" name="fecha" type="date" th:value="${Fecha}">
+                </div>
+                <div class="input-group">
+                    <label for="id">ID de Empleado</label>
+                    <input id="id" name="idUser" type="number" placeholder="Número de empleado" th:value="${idUsuario}">
+                </div>
+                <button type="submit" class="btn-verde">BUSCAR</button>
+            </form>
 
+            <form th:action="@{/generarReporte}" class="form-linea">
+                <div class="input-group">
+                    <label for="fec">Generar reporte mensual</label>
+                    <input id="fec" name="mes" type="month">
+                </div>
+                <button type="submit" class="btn-verde">GENERAR REPORTE</button>
+            </form>
 
+            <div class="footer-controles">
+                <form th:action="@{/login/MenuManager}" method="get">
+                    <button type="submit" class="btn-gris">VOLVER AL MENÚ</button>
+                </form>
+            </div>
+        </div>
 
+        <div class="seccion-resultados" th:if="${Lisfech != null or Newlis != null}">
+            <hr class="divisor">
+            <div class="tabla-scroll">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Correo</th>
+                        <th>Departamento</th>
+                        <th>Rol</th>
+                        <th>Fecha y Hora</th>
+                        <th th:if="${Newlis != null}">Estado</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="us : ${Lisfech}" th:if="${Lisfech != null}">
+                        <td th:text="${us.idUsuario}"></td>
+                        <td th:text="${us.nombreCompleto}"></td>
+                        <td th:text="${us.correoElectronico}"></td>
+                        <td th:text="${us.nombreDepar}"></td>
+                        <td th:text="${us.nombreRol}"></td>
+                        <td th:text="${us.fecha_hora}"></td>
+                    </tr>
+                    <tr th:each="as : ${Newlis}" th:if="${Newlis != null and Lisfech == null}">
+                        <td th:text="${as.idUsuario}"></td>
+                        <td th:text="${as.nombreCompleto}"></td>
+                        <td th:text="${as.correoElectronico}"></td>
+                        <td th:text="${as.nombreDepar}"></td>
+                        <td th:text="${as.nombreRol}"></td>
+                        <td th:text="${as.fecha_hora}"></td>
+                        <td th:text="${as.estado}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="acciones-resultados" th:if="${Lisfech != null}">
+                <form th:action="@{/ExportExcel/{id}/{fecha}(id=${idUsuario}, fecha=${Fecha})}">
+                    <button type="submit" class="btn-excel">EXPORTAR EXCEL</button>
+                </form>
+                <form th:action="@{/reporte}">
+                    <button type="submit" class="btn-gris">Volver a la tabla principal</button>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
-
-<div th:if="${Lisfech != null}">
-    <table border="1">
-
-        <tr>
-            <th>idUsuario</th>
-            <th>Nombre Completo</th>
-            <th>Correo electronico</th>
-            <th>Departamento</th>
-            <th>Rol</th>
-            <th>Fecha y hora</th>
-        </tr>
-        <tr th:each="us : ${Lisfech}">
-            <td th:text="${us.idUsuario}"></td>
-            <td th:text="${us.nombreCompleto}"></td>
-            <td th:text="${us.correoElectronico}"></td>
-            <td th:text="${us.nombreDepar}"></td>
-            <td th:text="${us.nombreRol}"></td>
-            <td th:text="${us.fecha_hora}"></td>
-        </tr>
-
-    </table>
-    <form th:action="@{/ExportExcel/{id}/{fecha}(id=${idUsuario}, fecha=${Fecha})}">
-        <button type="submit"> Generar Reporte</button>
-    </form>
-    <form th:action="@{/reporte}">
-        <button type="submit">volver...</button>
-    </form>
-</div>
-
 </body>
 </html>

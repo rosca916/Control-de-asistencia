@@ -110,4 +110,17 @@ public class RepositoryAsis implements InterfaceAsis{
 
     }
 
+    @Override
+    public List<Map<String, Object>> generadorReporteTOdo(String fecha) {
+        String sql = "select usuarios.idUsuario, usuarios.nombreCompleto,usuarios.correoElectronico, \n" +
+                "departamentos.nombreDepar, roles.nombreRol,control_entrada.fecha_hora,control_entrada.estado from usuarios\n" +
+                "inner join departamentos on (usuarios.idDepartamento = departamentos.idDepartamento)\n" +
+                "INNER JOIN control_entrada on ( usuarios.idUsuario = control_entrada.id_usuario)\n" +
+                "inner join roles on ( usuarios.idRol = roles.idRol)\n" +
+                "where date(control_entrada.fecha_hora) LIKE CONCAT(?,'%')";
+
+        return jdbc.queryForList(sql,fecha);
+    }
+
+
 }
