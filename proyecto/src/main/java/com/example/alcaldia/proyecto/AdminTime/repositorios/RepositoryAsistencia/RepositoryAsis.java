@@ -97,7 +97,7 @@ public class RepositoryAsis implements InterfaceAsis{
         return jdbc.queryForList(sql);
     }
     @Override
-    public List<Map<String,Object>> consultaPorfechaId(int id, String fecha){
+    public List<Map<String,Object>> consultaPorfechaId(String id, String fecha){
         String sql = "SELECT usuarios.idUsuario, usuarios.nombreCompleto, usuarios.correoElectronico,\n" +
                 "departamentos.nombreDepar,roles.nombreRol, control_entrada.fecha_hora, control_entrada.estado " +
                 " from usuarios\n" +

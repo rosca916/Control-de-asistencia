@@ -15,6 +15,7 @@
         <h2>Gestión de Reportes y Búsquedas</h2>
 
         <div class="grupo-formularios">
+
             <form th:action="@{/buscar}" method="get" class="form-linea">
                 <div class="input-group">
                     <label for="busca">Fecha de búsqueda</label>
@@ -24,8 +25,10 @@
                     <label for="id">ID de Empleado</label>
                     <input id="id" name="idUser" type="number" placeholder="Número de empleado" th:value="${idUsuario}">
                 </div>
+
                 <button type="submit" class="btn-verde">BUSCAR</button>
             </form>
+            <p class="Error" th:if="${error}" th:text="${error}" style="color:red;"></p>
 
             <form th:action="@{/generarReporte}" class="form-linea">
                 <div class="input-group">
@@ -34,6 +37,9 @@
                 </div>
                 <button type="submit" class="btn-verde">GENERAR REPORTE</button>
             </form>
+            <div th:if="${error2}" style="color: red; margin-bottom: 10px;">
+                <p th:text="${error2}"></p>
+            </div>
 
             <div class="footer-controles">
                 <form th:action="@{/login/MenuManager}" method="get">

@@ -1,3 +1,4 @@
+/* --- RESET Y ESTILOS GENERALES --- */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -11,9 +12,10 @@ body {
     flex-direction: column;
     align-items: center;
     position: relative;
+    background-color: #f4f4f4;
 }
 
-/* --- FONDO E IDENTIDAD --- */
+/* --- ELEMENTOS DE FONDO E IDENTIDAD --- */
 #fondo {
     position: fixed;
     top: 0;
@@ -29,7 +31,7 @@ body {
     position: absolute;
     top: 20px;
     left: 30px;
-    height: 150px; /* Tamaño de 150px */
+    height: 150px; /* Tamaño institucional solicitado */
     width: auto;
     z-index: 10;
     filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.5));
@@ -41,22 +43,46 @@ body {
     width: 100%;
     max-width: 1200px;
     padding: 20px;
-    margin-top: 180px; /* Ajuste para el escudo grande */
+    margin-top: 180px; /* Espacio para no solapar con el escudo */
 }
 
-/* CAJA BLANCA UNIFICADA */
+/* --- CAJA BLANCA UNIFICADA --- */
 .caja-blanca {
     background-color: #ffffff;
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
-    border-left: 8px solid #FFCD00; /* Amarillo bandera */
+    border-left: 8px solid #FFCD00; /* Amarillo institucional */
 }
 
 h2 {
-    color: #006847; /* Verde bandera */
+    color: #006847; /* Verde institucional */
     margin-bottom: 25px;
     font-size: 1.6rem;
+}
+
+/* --- MENSAJES DE ERROR --- */
+.alerta-error {
+    background-color: #fce8e8;
+    border-left: 5px solid #e74c3c;
+    color: #c0392b;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.icono-error {
+    font-size: 1.2rem;
+}
+
+.alerta-error p {
+    margin: 0;
 }
 
 /* --- FORMULARIOS --- */
@@ -95,7 +121,7 @@ input {
     background-color: #fafafa;
 }
 
-/* --- TABLA INTEGRADA --- */
+/* --- TABLA CON SCROLL INTERNO --- */
 .divisor {
     margin: 30px 0 20px 0;
     border: 0;
@@ -103,7 +129,7 @@ input {
 }
 
 .tabla-scroll {
-    max-height: 400px; /* Altura para el scroll interno */
+    max-height: 400px;
     overflow-y: auto;
     border: 1px solid #eee;
     border-radius: 8px;
@@ -167,7 +193,25 @@ button {
     margin-top: 10px;
 }
 
-/* Personalización del Scrollbar */
-.tabla-scroll::-webkit-scrollbar { width: 8px; }
-.tabla-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
-.tabla-scroll::-webkit-scrollbar-thumb { background: #006847; border-radius: 10px; }
+/* --- ANIMACIONES Y SCROLLBAR --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tabla-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.tabla-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.tabla-scroll::-webkit-scrollbar-thumb {
+    background: #006847;
+    border-radius: 10px;
+}
+
+.tabla-scroll::-webkit-scrollbar-thumb:hover {
+    background: #004d34;
+}

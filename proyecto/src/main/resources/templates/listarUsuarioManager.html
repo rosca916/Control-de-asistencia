@@ -47,6 +47,9 @@
     <input id="id" type="number" name="id" placeholder="Ingresa un numero...">
         <button type="submit">Buscar</button>
     </label>
+    <div th:if="${ErrorUsuario}" style="color: red; margin-bottom: 10px;">
+        <p th:text="${ErrorUsuario}"></p>
+    </div>
 </form>
 
 <form th:action="@{/login/MenuManager}">

@@ -15,7 +15,7 @@ public interface InterfaceAsis {
     void DeleteFindid( LocalDate idAsis);
     List<Map<String,Object>> ExportExcel (int id, String fecha);
     List<Map<String,Object>> consultaTodo ();
-    List<Map<String,Object>> consultaPorfechaId (int id, String fecha);
+    List<Map<String,Object>> consultaPorfechaId (String id, String fecha);
     List<Map<String, Object>> generadorReporteTOdo(String fecha);
 
 }
